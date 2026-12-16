@@ -1,0 +1,44 @@
+name: CI
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13", "3.14", "3.15"]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: python -m pip install -e ".[dev]"
+      - run: ruff format --check
+      - run: ruff check
+      - run: pytest -q --cov=reposcope --cov-report=term-missing
+      - run: python -m build
+      - name: Smoke test the wheel and bundled assets
+        run: |
+          python -m pip install --force-reinstall dist/*.whl
+          reposcope --version
+          python scripts/generate_demo.py --out "$RUNNER_TEMP/report"
+          test -s "$RUNNER_TEMP/report/demo.html"
+          test -s "$RUNNER_TEMP/report/demo.json"
+  offline-browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[dev,browser]"
+      - run: python -m playwright install --with-deps chromium --only-shell
+      - run: python scripts/generate_demo.py
+      - run: git diff --exit-code -- examples/demo.html examples/demo.json
+      - run: pytest -q tests/test_browser.py

@@ -1,0 +1,1986 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>atlas-synthetic · RepoScope</title>
+<style>* {
+  box-sizing: border-box;
+}
+:root {
+  --bg: #f8f9f8;
+  --surface: #fff;
+  --ink: #1c2529;
+  --muted: #58666c;
+  --sub: #738087;
+  --line: #dfe4e4;
+  --accent: #08766d;
+  --tint: #e7f5f2;
+  --blue: #3567b6;
+  --warn: #ad551f;
+  --faint: #f1f4f4;
+  --dot: #dbe2e4;
+  --edge: #849aa4;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  color-scheme: light;
+}
+:root.dark {
+  --bg: #14181a;
+  --surface: #1b2124;
+  --ink: #edf2f2;
+  --muted: #b3bfc1;
+  --sub: #99a9ad;
+  --line: #344044;
+  --accent: #65d6c6;
+  --tint: #203e3b;
+  --blue: #87aff4;
+  --warn: #ffb486;
+  --faint: #252d30;
+  --dot: #354145;
+  --edge: #778e98;
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    14px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.wrap {
+  width: min(92%, 1336px);
+  margin: auto;
+}
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.push {
+  margin-left: auto;
+}
+.top {
+  min-height: 72px;
+  gap: 16px;
+}
+.brand {
+  font-size: 21px;
+  letter-spacing: -0.75px;
+  font-weight: 700;
+  color: var(--ink);
+  gap: 7px;
+  padding-right: 24px;
+  border-right: 1px solid var(--line);
+}
+.brand svg {
+  color: var(--accent);
+}
+.repo {
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.branch,
+.dates {
+  font-size: 13px;
+  color: var(--muted);
+  gap: 7px;
+}
+.branch {
+  font: 12px var(--mono);
+  background: var(--faint);
+  padding: 5px 9px;
+  border-radius: 5px;
+  max-width: 28%;
+  overflow-wrap: anywhere;
+}
+nav {
+  overflow: auto;
+  scrollbar-width: thin;
+}
+nav.line {
+  gap: clamp(16px, 2.4vw, 36px);
+}
+a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 550;
+}
+nav a {
+  color: var(--muted);
+  padding: 12px 0 16px;
+  white-space: nowrap;
+  position: relative;
+  font-size: 14px;
+}
+nav a[aria-current],
+a:hover,
+button:hover {
+  color: var(--accent);
+}
+nav a[aria-current]:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: currentColor;
+}
+.skip {
+  position: absolute;
+  top: -100px;
+  background: var(--surface);
+  padding: 8px;
+  z-index: 5;
+}
+.skip:focus {
+  top: 0;
+}
+svg {
+  display: block;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: 25px;
+  line-height: 1.28;
+  letter-spacing: -0.65px;
+  font-weight: 650;
+}
+h2 {
+  font-size: 17px;
+  letter-spacing: -0.36px;
+  font-weight: 620;
+}
+h3 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+p,
+.hint,
+small {
+  color: var(--muted);
+}
+small,
+.hint {
+  font-size: 12px;
+}
+main {
+  padding: 30px 0 44px;
+  min-height: 80vh;
+}
+main:focus {
+  outline: 0;
+}
+.intro {
+  margin: 6px 0 22px;
+  max-width: 120ch;
+}
+code,
+.path {
+  font: 13px/1.5 var(--mono);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+p code {
+  color: var(--ink);
+}
+button,
+input,
+select {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  padding: 7px 11px;
+  min-height: 34px;
+  max-width: 100%;
+}
+button,
+select,
+input[type="range"] {
+  cursor: pointer;
+}
+button {
+  font-weight: 550;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button:hover:enabled {
+  background: var(--faint);
+}
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  padding: 6px;
+}
+.link {
+  color: var(--accent);
+  background: none;
+  border: 0;
+  padding: 0;
+  min-height: 0;
+  text-align: left;
+}
+.metrics,
+.panel {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 8px;
+  overflow: hidden;
+  min-width: 0;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 0 0 22px;
+  padding: 19px 0;
+}
+.stat {
+  padding: 0 22px;
+  border-right: 1px solid var(--line);
+  min-width: 0;
+}
+.stat:last-child {
+  border: 0;
+}
+.stat .line {
+  color: var(--muted);
+  font-size: 13px;
+  gap: 7px;
+}
+.stat b {
+  font-weight: 600;
+  letter-spacing: -0.75px;
+  font-size: 26px;
+  color: var(--ink);
+}
+.stat svg.spark {
+  width: 46%;
+  height: 34px;
+  margin-left: auto;
+}
+.stat > div:last-child {
+  margin-top: 5px;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 2.22fr) minmax(320px, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.panelhead {
+  padding: 17px 20px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.panelhead h2 {
+  gap: 9px;
+}
+.panelhead a {
+  font-size: 13px;
+  gap: 6px;
+}
+.panelhead h2 svg {
+  color: var(--muted);
+}
+.pad {
+  padding: 18px 20px;
+}
+.block {
+  margin-top: 22px;
+}
+aside {
+  min-width: 0;
+}
+.pair {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  text-align: left;
+  padding: 13px 20px;
+  gap: 15px;
+}
+.pair:last-child {
+  border-bottom: 0;
+}
+.pair .path {
+  font-size: 12.5px;
+  display: block;
+}
+.pair b {
+  color: var(--accent);
+  font: 600 14px var(--mono);
+}
+.key {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.bars {
+  display: grid;
+  grid-template-columns: minmax(90px, 1.5fr) minmax(50px, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+.track {
+  background: var(--faint);
+  border-radius: 2px;
+  height: 7px;
+  min-width: 42px;
+  overflow: hidden;
+}
+.track i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 2px;
+}
+.track i.blue {
+  background: var(--blue);
+}
+.plot {
+  background: radial-gradient(var(--dot) 0.8px, transparent 1px) 0 0/18px 18px;
+  position: relative;
+  isolation: isolate;
+}
+.graph {
+  width: 100%;
+  height: 450px;
+  touch-action: none;
+  cursor: grab;
+  overflow: hidden;
+}
+.wide .graph {
+  height: 510px;
+}
+.graph:active {
+  cursor: grabbing;
+}
+.graph text {
+  font: 12px var(--mono);
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+.node {
+  cursor: pointer;
+  outline: none;
+}
+.node:hover circle,
+.node:focus-visible circle,
+.chosen circle {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.node:hover text,
+.chosen text {
+  font-weight: bold;
+}
+.zoom {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: grid;
+  gap: 4px;
+}
+.tooltip {
+  position: absolute;
+  z-index: 2;
+  max-width: min(320px, 80%);
+  pointer-events: none;
+  background: var(--ink);
+  color: var(--surface);
+  border-radius: 4px;
+  padding: 7px 10px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.legend {
+  padding: 12px 20px;
+  flex-wrap: wrap;
+  gap: 9px 16px;
+  font-size: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+.legend span,
+.label {
+  gap: 6px;
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.toolbar label {
+  color: var(--muted);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.toolbar input[type="number"] {
+  width: 76px;
+}
+.toolbar input[type="search"] {
+  width: 230px;
+}
+.toolbar input[type="range"] {
+  padding: 0;
+  accent-color: var(--accent);
+}
+.detail {
+  border-top: 1px solid var(--line);
+  background: var(--faint);
+  padding: 12px 20px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.detail:empty {
+  display: none;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+  white-space: nowrap;
+}
+th,
+td {
+  padding: 11px 15px;
+  text-align: right;
+  border-bottom: 1px solid var(--line);
+}
+th {
+  color: var(--muted);
+  background: var(--faint);
+  font-weight: 550;
+  font-size: 12px;
+}
+th button {
+  color: inherit;
+  border: 0;
+  background: none;
+  font-size: 12px;
+  padding: 0;
+  min-height: 20px;
+}
+th[aria-sort] button {
+  color: var(--accent);
+}
+td.text,
+th.text {
+  text-align: left;
+}
+td.text {
+  white-space: normal;
+  min-width: 220px;
+  max-width: 390px;
+  overflow-wrap: anywhere;
+}
+td .path {
+  color: var(--ink);
+  font-size: 12.5px;
+}
+td .track {
+  width: 66px;
+  display: inline-block;
+  margin-right: 10px;
+}
+tbody tr:hover {
+  background: var(--faint);
+}
+.page {
+  padding: 12px 18px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.notice {
+  background: var(--tint);
+  padding: 12px 16px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+}
+.empty {
+  padding: 35px 20px;
+  color: var(--muted);
+}
+.reading {
+  max-width: 90ch;
+}
+.reading section {
+  border-top: 1px solid var(--line);
+  padding: 18px 0;
+}
+.reading h2 {
+  margin-bottom: 6px;
+}
+.reading p + p {
+  margin-top: 8px;
+}
+.calbox {
+  display: grid;
+  grid-template-columns: 34px auto;
+  width: max-content;
+  color: var(--muted);
+  font-size: 11px;
+}
+.axis {
+  grid-column: 2;
+  position: relative;
+  height: 18px;
+}
+.axis span {
+  position: absolute;
+}
+.weekdays {
+  display: grid;
+  grid-template-rows: repeat(7, 14px);
+  gap: 3px;
+  padding: 5px 0;
+}
+.calendar {
+  display: grid;
+  grid-template-rows: repeat(7, 14px);
+  grid-auto-columns: 14px;
+  grid-auto-flow: column;
+  gap: 3px;
+  width: max-content;
+  padding: 6px 0;
+}
+.day {
+  padding: 0;
+  border-radius: 2px;
+  min-height: 0;
+  background: var(--faint);
+  border: 0;
+}
+.day:hover:enabled,
+.day:focus {
+  outline: 2px solid var(--ink);
+}
+.chart {
+  display: flex;
+  align-items: end;
+  gap: 5px;
+  min-width: max-content;
+  border-bottom: 1px solid var(--line);
+  height: 160px;
+  margin-top: 12px;
+}
+.column {
+  flex: 1;
+  min-width: 41px;
+  border-radius: 3px 3px 0 0;
+  background: var(--tint);
+  border: 0;
+  min-height: 2px;
+  position: relative;
+  padding: 0;
+}
+.column span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  bottom: 100%;
+  color: var(--ink);
+  font-size: 12px;
+}
+.column:hover:enabled {
+  opacity: 0.7;
+}
+.ticks {
+  display: flex;
+  gap: 5px;
+  min-width: max-content;
+  font-size: 11px;
+  color: var(--muted);
+}
+.ticks span {
+  min-width: 41px;
+  flex: 1;
+  text-align: center;
+  padding: 6px 0;
+}
+.chartbox {
+  width: max-content;
+  min-width: 100%;
+}
+footer {
+  padding: 18px 0 24px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+@media (max-width: 1100px) {
+  .wrap {
+    width: 95%;
+  }
+  .stat {
+    padding: 0 14px;
+  }
+  .split {
+    gap: 14px;
+  }
+  .stat b {
+    font-size: 23px;
+  }
+  .pair {
+    padding: 12px 14px;
+  }
+  .panelhead {
+    padding: 15px;
+  }
+  .stat .line {
+    font-size: 12px;
+  }
+}
+@media (max-width: 940px) {
+  .split {
+    grid-template-columns: 100%;
+  }
+  aside {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  aside .block {
+    margin: 0;
+  }
+  .top {
+    gap: 10px;
+  }
+  .stat svg.spark {
+    width: 35%;
+  }
+}
+@media (max-width: 720px) {
+  .wrap {
+    width: 92%;
+  }
+  .top {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 0 8px;
+  }
+  .brand {
+    font-size: 18px;
+    padding-right: 12px;
+  }
+  .repo {
+    font-size: 14px;
+    max-width: 50%;
+  }
+  .branch {
+    order: 4;
+    max-width: 45%;
+  }
+  .dates {
+    order: 5;
+    font-size: 12px;
+    margin: 0;
+  }
+  #theme {
+    margin-left: auto;
+  }
+  .top:after {
+    content: "";
+    order: 3;
+    flex-basis: 100%;
+    height: 0;
+  }
+  nav.line {
+    gap: 22px;
+  }
+  nav a {
+    font-size: 13px;
+    padding-bottom: 12px;
+  }
+  main {
+    padding: 20px 0;
+  }
+  h1 {
+    font-size: 22px;
+  }
+  h2 {
+    font-size: 16px;
+  }
+  .metrics {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0;
+    gap: 0;
+  }
+  .stat {
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+  .stat:last-child {
+    grid-column: span 2;
+  }
+  .stat:nth-child(even) {
+    border-right: 0;
+  }
+  .stat svg.spark {
+    width: 45%;
+  }
+  .graph,
+  .wide .graph {
+    height: 430px;
+  }
+  .toolbar,
+  .pad {
+    padding: 14px;
+  }
+  .toolbar label {
+    flex-wrap: wrap;
+  }
+  aside {
+    display: block;
+  }
+  aside .block {
+    margin-top: 14px;
+  }
+  .zoom {
+    left: 6px;
+    top: 6px;
+  }
+  td,
+  th {
+    padding: 10px;
+  }
+  .panelhead {
+    gap: 5px;
+  }
+  .detail .push {
+    margin: 0;
+  }
+  .legend {
+    padding: 10px;
+  }
+  .page {
+    gap: 6px;
+    padding: 10px;
+  }
+  .page button {
+    padding: 5px;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap line top">
+    <a class="brand line" href="#overview">
+      <svg width="30" height="32" viewBox="0 0 32 34" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+        <path d="M7 8v17M7 20C7 13 24 20 24 9"/>
+        <g fill="var(--surface)"><circle cx="7" cy="6" r="4"/><circle cx="7" cy="27" r="4"/><circle cx="24" cy="6" r="4"/></g>
+      </svg>RepoScope
+    </a>
+    <strong class="repo">atlas-synthetic</strong>
+    <span class="branch line"><span data-icon="branch"></span>main</span>
+    <div class="dates line push"><span data-icon="calendar"></span><span id="dates"></span></div>
+    <button id="theme" class="icon" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
+  </div>
+  <nav class="wrap line" aria-label="Report sections">
+    
+    <a class="line" href="#overview"><span data-icon="grid"></span>Overview</a>
+    
+    <a class="line" href="#hotspots"><span data-icon="flame"></span>Hotspots</a>
+    
+    <a class="line" href="#coupling"><span data-icon="network"></span>Change coupling</a>
+    
+    <a class="line" href="#impact"><span data-icon="target"></span>Impact explorer</a>
+    
+    <a class="line" href="#contributors"><span data-icon="users"></span>Contributors</a>
+    
+    <a class="line" href="#evolution"><span data-icon="chart"></span>Evolution</a>
+    
+    <a class="line" href="#method"><span data-icon="book"></span>Methodology</a>
+    
+  </nav>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  <noscript>Enable JavaScript to inspect the embedded report.</noscript>
+  
+  <div id="view"></div>
+</main>
+<footer class="wrap line"><span>RepoScope · Offline Git analysis</span><a href="#method" class="push">Analysis settings &amp; limitations</a></footer>
+<script id="data" type="application/json">{"branch": "main", "daily": [{"added": 451, "authors": ["Eli Moss"], "commits": 1, "day": "2024-10-01", "deleted": 0}, {"added": 68, "authors": ["Ari Vale", "Ren Silva"], "commits": 2, "day": "2024-10-02", "deleted": 5}, {"added": 28, "authors": ["Ari Vale"], "commits": 1, "day": "2024-10-03", "deleted": 3}, {"added": 25, "authors": ["Noa Lin"], "commits": 1, "day": "2024-10-10", "deleted": 8}, {"added": 97, "authors": ["Ari Vale", "Mika Hart", "Sam Reed"], "commits": 4, "day": "2024-10-11", "deleted": 15}, {"added": 22, "authors": ["Sam Reed"], "commits": 1, "day": "2024-10-14", "deleted": 12}, {"added": 133, "authors": ["Eli Moss", "Noa Lin", "Ren Silva", "Sam Reed"], "commits": 5, "day": "2024-10-15", "deleted": 39}, {"added": 41, "authors": ["Mika Hart", "Sam Reed"], "commits": 2, "day": "2024-10-16", "deleted": 7}, {"added": 49, "authors": ["Eli Moss", "Noa Lin"], "commits": 2, "day": "2024-10-21", "deleted": 13}, {"added": 67, "authors": ["Ari Vale", "Mika Hart", "Ren Silva"], "commits": 3, "day": "2024-10-22", "deleted": 26}, {"added": 54, "authors": ["Sam Reed"], "commits": 1, "day": "2024-10-23", "deleted": 7}, {"added": 21, "authors": ["Sam Reed"], "commits": 1, "day": "2024-10-24", "deleted": 8}, {"added": 25, "authors": ["Ren Silva"], "commits": 1, "day": "2024-10-28", "deleted": 3}, {"added": 73, "authors": ["Ari Vale", "Sam Reed"], "commits": 3, "day": "2024-10-30", "deleted": 15}, {"added": 26, "authors": ["Ren Silva"], "commits": 1, "day": "2024-10-31", "deleted": 0}, {"added": 69, "authors": ["Ari Vale", "Mika Hart", "Noa Lin"], "commits": 3, "day": "2024-11-04", "deleted": 35}, {"added": 21, "authors": ["Noa Lin"], "commits": 1, "day": "2024-11-05", "deleted": 7}, {"added": 40, "authors": ["Noa Lin"], "commits": 1, "day": "2024-11-06", "deleted": 6}, {"added": 50, "authors": ["Ari Vale", "Noa Lin"], "commits": 2, "day": "2024-11-07", "deleted": 12}, {"added": 74, "authors": ["Noa Lin", "Ren Silva"], "commits": 3, "day": "2024-11-08", "deleted": 30}, {"added": 29, "authors": ["Noa Lin", "Sam Reed"], "commits": 2, "day": "2024-11-11", "deleted": 15}, {"added": 64, "authors": ["Ren Silva"], "commits": 2, "day": "2024-11-12", "deleted": 16}, {"added": 41, "authors": ["Noa Lin"], "commits": 2, "day": "2024-11-13", "deleted": 17}, {"added": 76, "authors": ["Eli Moss", "Noa Lin"], "commits": 2, "day": "2024-11-14", "deleted": 19}, {"added": 11, "authors": ["Ari Vale"], "commits": 1, "day": "2024-11-15", "deleted": 7}, {"added": 20, "authors": ["Ari Vale"], "commits": 1, "day": "2024-11-18", "deleted": 9}, {"added": 24, "authors": ["Eli Moss"], "commits": 1, "day": "2024-11-19", "deleted": 9}, {"added": 95, "authors": ["Mika Hart", "Sam Reed"], "commits": 3, "day": "2024-11-20", "deleted": 24}, {"added": 57, "authors": ["Ari Vale", "Noa Lin"], "commits": 2, "day": "2024-11-21", "deleted": 16}, {"added": 77, "authors": ["Mika Hart", "Ren Silva", "Sam Reed"], "commits": 4, "day": "2024-11-22", "deleted": 19}, {"added": 12, "authors": ["Eli Moss"], "commits": 1, "day": "2024-11-25", "deleted": 0}, {"added": 52, "authors": ["Ari Vale", "Eli Moss", "Noa Lin"], "commits": 3, "day": "2024-11-26", "deleted": 27}, {"added": 48, "authors": ["Ari Vale", "Eli Moss"], "commits": 3, "day": "2024-11-27", "deleted": 13}, {"added": 22, "authors": ["Mika Hart"], "commits": 1, "day": "2024-11-28", "deleted": 1}, {"added": 66, "authors": ["Ari Vale", "Eli Moss", "Sam Reed"], "commits": 3, "day": "2024-11-29", "deleted": 21}, {"added": 63, "authors": ["Mika Hart", "Ren Silva"], "commits": 2, "day": "2024-12-02", "deleted": 13}, {"added": 36, "authors": ["Sam Reed"], "commits": 1, "day": "2024-12-03", "deleted": 15}, {"added": 18, "authors": ["Ren Silva"], "commits": 1, "day": "2024-12-04", "deleted": 7}, {"added": 98, "authors": ["Eli Moss", "Mika Hart", "Ren Silva"], "commits": 4, "day": "2024-12-06", "deleted": 32}, {"added": 31, "authors": ["Ari Vale"], "commits": 1, "day": "2024-12-09", "deleted": 11}, {"added": 22, "authors": ["Mika Hart"], "commits": 1, "day": "2024-12-10", "deleted": 9}, {"added": 38, "authors": ["Ari Vale"], "commits": 1, "day": "2024-12-11", "deleted": 14}, {"added": 33, "authors": ["Noa Lin", "Ren Silva"], "commits": 2, "day": "2024-12-13", "deleted": 11}, {"added": 8, "authors": ["Noa Lin"], "commits": 1, "day": "2024-12-16", "deleted": 2}, {"added": 44, "authors": ["Eli Moss", "Mika Hart"], "commits": 2, "day": "2024-12-17", "deleted": 12}, {"added": 41, "authors": ["Ari Vale", "Sam Reed"], "commits": 2, "day": "2024-12-18", "deleted": 12}, {"added": 44, "authors": ["Ren Silva", "Sam Reed"], "commits": 2, "day": "2024-12-20", "deleted": 13}, {"added": 11, "authors": ["Eli Moss"], "commits": 1, "day": "2024-12-23", "deleted": 7}, {"added": 27, "authors": ["Noa Lin"], "commits": 1, "day": "2024-12-25", "deleted": 12}, {"added": 61, "authors": ["Ari Vale", "Mika Hart", "Noa Lin"], "commits": 3, "day": "2024-12-26", "deleted": 23}, {"added": 61, "authors": ["Ari Vale", "Ren Silva"], "commits": 2, "day": "2024-12-27", "deleted": 18}, {"added": 9, "authors": ["Eli Moss"], "commits": 1, "day": "2024-12-30", "deleted": 2}, {"added": 69, "authors": ["Ari Vale", "Eli Moss"], "commits": 3, "day": "2024-12-31", "deleted": 20}, {"added": 26, "authors": ["Noa Lin"], "commits": 1, "day": "2025-01-03", "deleted": 6}, {"added": 22, "authors": ["Sam Reed"], "commits": 1, "day": "2025-01-07", "deleted": 11}, {"added": 51, "authors": ["Sam Reed"], "commits": 2, "day": "2025-01-08", "deleted": 18}, {"added": 63, "authors": ["Mika Hart", "Sam Reed"], "commits": 2, "day": "2025-01-09", "deleted": 16}, {"added": 9, "authors": ["Ren Silva"], "commits": 1, "day": "2025-01-10", "deleted": 8}, {"added": 28, "authors": ["Noa Lin"], "commits": 1, "day": "2025-01-13", "deleted": 4}, {"added": 18, "authors": ["Ari Vale"], "commits": 1, "day": "2025-01-15", "deleted": 8}, {"added": 54, "authors": ["Noa Lin", "Ren Silva"], "commits": 2, "day": "2025-01-16", "deleted": 11}, {"added": 14, "authors": ["Mika Hart"], "commits": 1, "day": "2025-01-20", "deleted": 6}, {"added": 68, "authors": ["Mika Hart", "Noa Lin", "Sam Reed"], "commits": 3, "day": "2025-01-21", "deleted": 19}, {"added": 46, "authors": ["Ari Vale", "Sam Reed"], "commits": 2, "day": "2025-01-22", "deleted": 18}, {"added": 28, "authors": ["Mika Hart"], "commits": 2, "day": "2025-01-23", "deleted": 10}, {"added": 6, "authors": ["Ari Vale"], "commits": 1, "day": "2025-01-24", "deleted": 7}, {"added": 72, "authors": ["Ari Vale", "Noa Lin"], "commits": 2, "day": "2025-01-27", "deleted": 24}, {"added": 36, "authors": ["Ari Vale"], "commits": 1, "day": "2025-01-30", "deleted": 12}, {"added": 70, "authors": ["Eli Moss"], "commits": 2, "day": "2025-02-03", "deleted": 17}, {"added": 11, "authors": ["Noa Lin"], "commits": 1, "day": "2025-02-04", "deleted": 4}, {"added": 34, "authors": ["Eli Moss"], "commits": 2, "day": "2025-02-05", "deleted": 12}, {"added": 30, "authors": ["Mika Hart"], "commits": 1, "day": "2025-02-07", "deleted": 10}, {"added": 91, "authors": ["Ari Vale", "Eli Moss", "Ren Silva"], "commits": 4, "day": "2025-02-10", "deleted": 29}, {"added": 90, "authors": ["Ari Vale", "Mika Hart"], "commits": 4, "day": "2025-02-12", "deleted": 30}, {"added": 23, "authors": ["Sam Reed"], "commits": 1, "day": "2025-02-13", "deleted": 4}, {"added": 27, "authors": ["Mika Hart"], "commits": 1, "day": "2025-02-17", "deleted": 14}, {"added": 15, "authors": ["Sam Reed"], "commits": 1, "day": "2025-02-18", "deleted": 11}, {"added": 17, "authors": ["Noa Lin"], "commits": 1, "day": "2025-02-21", "deleted": 9}, {"added": 41, "authors": ["Mika Hart"], "commits": 1, "day": "2025-02-24", "deleted": 6}, {"added": 29, "authors": ["Eli Moss", "Sam Reed"], "commits": 2, "day": "2025-02-25", "deleted": 6}, {"added": 27, "authors": ["Mika Hart"], "commits": 1, "day": "2025-03-24", "deleted": 9}, {"added": 59, "authors": ["Mika Hart", "Noa Lin"], "commits": 2, "day": "2025-03-26", "deleted": 17}, {"added": 59, "authors": ["Mika Hart", "Noa Lin", "Sam Reed"], "commits": 3, "day": "2025-03-27", "deleted": 17}, {"added": 60, "authors": ["Ari Vale"], "commits": 3, "day": "2025-03-28", "deleted": 18}, {"added": 16, "authors": ["Mika Hart"], "commits": 1, "day": "2025-04-01", "deleted": 7}, {"added": 57, "authors": ["Eli Moss", "Mika Hart"], "commits": 2, "day": "2025-04-02", "deleted": 17}, {"added": 44, "authors": ["Ari Vale", "Noa Lin"], "commits": 2, "day": "2025-04-03", "deleted": 13}, {"added": 75, "authors": ["Ari Vale", "Mika Hart", "Sam Reed"], "commits": 3, "day": "2025-04-04", "deleted": 21}, {"added": 101, "authors": ["Mika Hart", "Noa Lin", "Ren Silva", "Sam Reed"], "commits": 4, "day": "2025-04-08", "deleted": 27}, {"added": 55, "authors": ["Eli Moss"], "commits": 1, "day": "2025-04-09", "deleted": 16}, {"added": 16, "authors": ["Ari Vale", "Eli Moss"], "commits": 2, "day": "2025-04-11", "deleted": 5}, {"added": 35, "authors": ["Ari Vale"], "commits": 2, "day": "2025-04-14", "deleted": 24}, {"added": 45, "authors": ["Eli Moss", "Ren Silva"], "commits": 2, "day": "2025-04-16", "deleted": 11}, {"added": 15, "authors": ["Eli Moss"], "commits": 1, "day": "2025-04-17", "deleted": 7}, {"added": 28, "authors": ["Mika Hart"], "commits": 1, "day": "2025-04-18", "deleted": 5}, {"added": 34, "authors": ["Ren Silva", "Sam Reed"], "commits": 2, "day": "2025-04-21", "deleted": 10}, {"added": 43, "authors": ["Ari Vale", "Noa Lin"], "commits": 2, "day": "2025-04-22", "deleted": 18}, {"added": 13, "authors": ["Sam Reed"], "commits": 1, "day": "2025-04-23", "deleted": 5}, {"added": 27, "authors": ["Ari Vale"], "commits": 1, "day": "2025-04-24", "deleted": 5}, {"added": 108, "authors": ["Eli Moss", "Noa Lin", "Ren Silva", "Sam Reed"], "commits": 4, "day": "2025-04-28", "deleted": 23}, {"added": 95, "authors": ["Ari Vale", "Mika Hart"], "commits": 3, "day": "2025-04-29", "deleted": 29}, {"added": 23, "authors": ["Ari Vale"], "commits": 1, "day": "2025-05-01", "deleted": 7}, {"added": 63, "authors": ["Ari Vale", "Noa Lin"], "commits": 2, "day": "2025-05-02", "deleted": 15}, {"added": 75, "authors": ["Eli Moss", "Noa Lin"], "commits": 2, "day": "2025-05-05", "deleted": 21}, {"added": 20, "authors": ["Sam Reed"], "commits": 1, "day": "2025-05-06", "deleted": 3}, {"added": 31, "authors": ["Noa Lin"], "commits": 2, "day": "2025-05-07", "deleted": 7}, {"added": 429, "authors": ["Ari Vale", "Eli Moss", "Ren Silva"], "commits": 4, "day": "2025-05-08", "deleted": 145}, {"added": 55, "authors": ["Ari Vale", "Noa Lin"], "commits": 3, "day": "2025-05-09", "deleted": 19}, {"added": 35, "authors": ["Ren Silva"], "commits": 1, "day": "2025-05-14", "deleted": 5}, {"added": 29, "authors": ["Ari Vale"], "commits": 1, "day": "2025-05-19", "deleted": 8}, {"added": 114, "authors": ["Ari Vale", "Eli Moss", "Mika Hart", "Sam Reed"], "commits": 5, "day": "2025-05-20", "deleted": 21}, {"added": 22, "authors": ["Ari Vale"], "commits": 1, "day": "2025-05-21", "deleted": 11}, {"added": 23, "authors": ["Noa Lin"], "commits": 1, "day": "2025-05-23", "deleted": 14}, {"added": 22, "authors": ["Eli Moss", "Mika Hart"], "commits": 2, "day": "2025-05-26", "deleted": 7}, {"added": 14, "authors": ["Sam Reed"], "commits": 1, "day": "2025-05-27", "deleted": 6}, {"added": 62, "authors": ["Ari Vale", "Mika Hart"], "commits": 2, "day": "2025-05-28", "deleted": 20}, {"added": 23, "authors": ["Noa Lin"], "commits": 2, "day": "2025-05-29", "deleted": 12}, {"added": 50, "authors": ["Eli Moss", "Ren Silva"], "commits": 2, "day": "2025-05-30", "deleted": 19}, {"added": 50, "authors": ["Ari Vale"], "commits": 2, "day": "2025-06-02", "deleted": 21}, {"added": 34, "authors": ["Ari Vale"], "commits": 1, "day": "2025-06-03", "deleted": 16}, {"added": 121, "authors": ["Ari Vale", "Mika Hart", "Ren Silva", "Sam Reed"], "commits": 5, "day": "2025-06-04", "deleted": 42}, {"added": 102, "authors": ["Ari Vale", "Noa Lin", "Sam Reed"], "commits": 3, "day": "2025-06-06", "deleted": 28}, {"added": 12, "authors": ["Mika Hart"], "commits": 1, "day": "2025-06-09", "deleted": 8}, {"added": 32, "authors": ["Sam Reed"], "commits": 1, "day": "2025-06-10", "deleted": 5}, {"added": 32, "authors": ["Sam Reed"], "commits": 1, "day": "2025-06-11", "deleted": 11}, {"added": 41, "authors": ["Ari Vale"], "commits": 1, "day": "2025-06-12", "deleted": 12}, {"added": 67, "authors": ["Noa Lin", "Sam Reed"], "commits": 3, "day": "2025-06-13", "deleted": 25}, {"added": 33, "authors": ["Mika Hart"], "commits": 1, "day": "2025-06-16", "deleted": 10}, {"added": 42, "authors": ["Ari Vale"], "commits": 1, "day": "2025-06-17", "deleted": 5}, {"added": 50, "authors": ["Noa Lin"], "commits": 1, "day": "2025-06-18", "deleted": 2}, {"added": 77, "authors": ["Ari Vale", "Noa Lin", "Ren Silva"], "commits": 3, "day": "2025-06-20", "deleted": 17}, {"added": 29, "authors": ["Sam Reed"], "commits": 1, "day": "2025-06-23", "deleted": 14}, {"added": 59, "authors": ["Ari Vale", "Noa Lin"], "commits": 2, "day": "2025-06-25", "deleted": 8}, {"added": 31, "authors": ["Ari Vale"], "commits": 1, "day": "2025-06-27", "deleted": 4}, {"added": 73, "authors": ["Mika Hart", "Sam Reed"], "commits": 3, "day": "2025-07-01", "deleted": 22}, {"added": 65, "authors": ["Ari Vale", "Sam Reed"], "commits": 2, "day": "2025-07-02", "deleted": 19}, {"added": 11, "authors": ["Eli Moss"], "commits": 1, "day": "2025-07-03", "deleted": 6}, {"added": 62, "authors": ["Noa Lin", "Ren Silva"], "commits": 2, "day": "2025-07-07", "deleted": 18}, {"added": 22, "authors": ["Eli Moss"], "commits": 1, "day": "2025-07-08", "deleted": 3}, {"added": 38, "authors": ["Ari Vale", "Ren Silva"], "commits": 2, "day": "2025-07-09", "deleted": 18}, {"added": 24, "authors": ["Eli Moss"], "commits": 1, "day": "2025-07-10", "deleted": 11}, {"added": 9, "authors": ["Ari Vale"], "commits": 1, "day": "2025-07-14", "deleted": 7}, {"added": 70, "authors": ["Sam Reed"], "commits": 2, "day": "2025-07-15", "deleted": 18}, {"added": 13, "authors": ["Ari Vale"], "commits": 1, "day": "2025-07-17", "deleted": 3}, {"added": 30, "authors": ["Sam Reed"], "commits": 1, "day": "2025-07-21", "deleted": 12}, {"added": 25, "authors": ["Noa Lin"], "commits": 1, "day": "2025-07-22", "deleted": 9}, {"added": 21, "authors": ["Sam Reed"], "commits": 1, "day": "2025-07-23", "deleted": 10}, {"added": 46, "authors": ["Ari Vale", "Mika Hart"], "commits": 2, "day": "2025-07-24", "deleted": 13}, {"added": 106, "authors": ["Noa Lin", "Ren Silva", "Sam Reed"], "commits": 4, "day": "2025-07-25", "deleted": 35}, {"added": 29, "authors": ["Mika Hart"], "commits": 1, "day": "2025-07-28", "deleted": 6}, {"added": 74, "authors": ["Mika Hart", "Noa Lin"], "commits": 2, "day": "2025-07-29", "deleted": 11}, {"added": 27, "authors": ["Noa Lin"], "commits": 1, "day": "2025-07-30", "deleted": 10}, {"added": 24, "authors": ["Eli Moss"], "commits": 1, "day": "2025-07-31", "deleted": 0}, {"added": 13, "authors": ["Ari Vale"], "commits": 1, "day": "2025-08-01", "deleted": 2}, {"added": 22, "authors": ["Mika Hart"], "commits": 1, "day": "2025-08-04", "deleted": 6}, {"added": 40, "authors": ["Eli Moss"], "commits": 1, "day": "2025-08-05", "deleted": 3}, {"added": 67, "authors": ["Eli Moss", "Mika Hart"], "commits": 2, "day": "2025-08-06", "deleted": 24}, {"added": 52, "authors": ["Ari Vale", "Sam Reed"], "commits": 2, "day": "2025-08-07", "deleted": 28}, {"added": 23, "authors": ["Mika Hart"], "commits": 1, "day": "2025-08-08", "deleted": 10}, {"added": 21, "authors": ["Eli Moss"], "commits": 1, "day": "2025-08-11", "deleted": 7}, {"added": 91, "authors": ["Ari Vale", "Eli Moss", "Mika Hart"], "commits": 3, "day": "2025-08-12", "deleted": 27}, {"added": 57, "authors": ["Eli Moss", "Noa Lin"], "commits": 2, "day": "2025-08-13", "deleted": 23}, {"added": 22, "authors": ["Noa Lin"], "commits": 1, "day": "2025-08-14", "deleted": 10}, {"added": 34, "authors": ["Ari Vale"], "commits": 1, "day": "2025-08-18", "deleted": 11}, {"added": 34, "authors": ["Noa Lin", "Ren Silva"], "commits": 2, "day": "2025-08-19", "deleted": 18}, {"added": 87, "authors": ["Ari Vale", "Noa Lin", "Ren Silva", "Sam Reed"], "commits": 4, "day": "2025-08-20", "deleted": 36}, {"added": 31, "authors": ["Ren Silva"], "commits": 1, "day": "2025-08-21", "deleted": 4}, {"added": 62, "authors": ["Ari Vale", "Mika Hart", "Noa Lin"], "commits": 3, "day": "2025-08-22", "deleted": 39}, {"added": 118, "authors": ["Ari Vale", "Eli Moss", "Noa Lin"], "commits": 4, "day": "2025-08-25", "deleted": 37}, {"added": 93, "authors": ["Ari Vale", "Mika Hart"], "commits": 3, "day": "2025-08-26", "deleted": 31}, {"added": 32, "authors": ["Eli Moss"], "commits": 1, "day": "2025-08-29", "deleted": 13}, {"added": 109, "authors": ["Ari Vale", "Eli Moss", "Noa Lin"], "commits": 4, "day": "2025-09-01", "deleted": 32}, {"added": 52, "authors": ["Eli Moss", "Mika Hart"], "commits": 2, "day": "2025-09-02", "deleted": 10}, {"added": 10, "authors": ["Ari Vale"], "commits": 1, "day": "2025-09-03", "deleted": 6}, {"added": 54, "authors": ["Eli Moss", "Ren Silva", "Sam Reed"], "commits": 3, "day": "2025-09-04", "deleted": 26}, {"added": 35, "authors": ["Ari Vale", "Eli Moss"], "commits": 2, "day": "2025-09-05", "deleted": 3}, {"added": 38, "authors": ["Mika Hart"], "commits": 1, "day": "2025-09-08", "deleted": 12}, {"added": 68, "authors": ["Ari Vale", "Eli Moss", "Mika Hart"], "commits": 3, "day": "2025-09-10", "deleted": 13}, {"added": 39, "authors": ["Ari Vale"], "commits": 1, "day": "2025-09-12", "deleted": 13}, {"added": 44, "authors": ["Mika Hart"], "commits": 1, "day": "2025-09-15", "deleted": 4}, {"added": 57, "authors": ["Mika Hart", "Sam Reed"], "commits": 2, "day": "2025-09-17", "deleted": 12}, {"added": 95, "authors": ["Eli Moss", "Mika Hart"], "commits": 3, "day": "2025-09-18", "deleted": 40}, {"added": 101, "authors": ["Mika Hart", "Sam Reed"], "commits": 3, "day": "2025-09-19", "deleted": 24}, {"added": 38, "authors": ["Noa Lin"], "commits": 2, "day": "2025-09-22", "deleted": 16}, {"added": 56, "authors": ["Eli Moss", "Mika Hart"], "commits": 2, "day": "2025-09-24", "deleted": 18}, {"added": 40, "authors": ["Mika Hart", "Noa Lin"], "commits": 2, "day": "2025-09-26", "deleted": 12}, {"added": 52, "authors": ["Ari Vale", "Ren Silva"], "commits": 2, "day": "2025-09-29", "deleted": 14}, {"added": 26, "authors": ["Ren Silva"], "commits": 1, "day": "2025-09-30", "deleted": 11}, {"added": 21, "authors": ["Eli Moss"], "commits": 1, "day": "2025-10-06", "deleted": 5}, {"added": 3, "authors": ["Noa Lin"], "commits": 1, "day": "2025-10-07", "deleted": 6}, {"added": 49, "authors": ["Ari Vale", "Noa Lin"], "commits": 2, "day": "2025-10-10", "deleted": 9}, {"added": 35, "authors": ["Sam Reed"], "commits": 1, "day": "2025-10-14", "deleted": 4}, {"added": 29, "authors": ["Eli Moss"], "commits": 1, "day": "2025-10-15", "deleted": 2}, {"added": 35, "authors": ["Ari Vale", "Eli Moss"], "commits": 2, "day": "2025-10-16", "deleted": 14}, {"added": 96, "authors": ["Mika Hart"], "commits": 2, "day": "2025-10-17", "deleted": 27}, {"added": 20, "authors": ["Ari Vale"], "commits": 1, "day": "2025-10-20", "deleted": 1}, {"added": 125, "authors": ["Ari Vale", "Noa Lin", "Ren Silva", "Sam Reed"], "commits": 5, "day": "2025-10-22", "deleted": 37}, {"added": 71, "authors": ["Eli Moss", "Mika Hart", "Noa Lin", "Ren Silva"], "commits": 4, "day": "2025-10-23", "deleted": 36}, {"added": 30, "authors": ["Mika Hart", "Noa Lin"], "commits": 2, "day": "2025-10-24", "deleted": 15}, {"added": 51, "authors": ["Eli Moss", "Noa Lin"], "commits": 3, "day": "2025-10-27", "deleted": 17}, {"added": 68, "authors": ["Ari Vale", "Mika Hart"], "commits": 3, "day": "2025-10-28", "deleted": 21}, {"added": 38, "authors": ["Ren Silva"], "commits": 1, "day": "2025-10-29", "deleted": 11}, {"added": 19, "authors": ["Ari Vale"], "commits": 1, "day": "2025-10-31", "deleted": 2}, {"added": 439, "authors": ["Mika Hart", "Noa Lin", "Sam Reed"], "commits": 4, "day": "2025-11-03", "deleted": 157}, {"added": 10, "authors": ["Mika Hart"], "commits": 1, "day": "2025-11-05", "deleted": 3}, {"added": 22, "authors": ["Mika Hart"], "commits": 1, "day": "2025-11-07", "deleted": 4}, {"added": 71, "authors": ["Noa Lin"], "commits": 2, "day": "2025-11-10", "deleted": 17}, {"added": 51, "authors": ["Ari Vale", "Sam Reed"], "commits": 2, "day": "2025-11-11", "deleted": 13}, {"added": 62, "authors": ["Ari Vale", "Noa Lin"], "commits": 2, "day": "2025-11-12", "deleted": 14}, {"added": 36, "authors": ["Ari Vale"], "commits": 1, "day": "2025-11-13", "deleted": 8}, {"added": 24, "authors": ["Sam Reed"], "commits": 1, "day": "2025-11-14", "deleted": 5}, {"added": 27, "authors": ["Sam Reed"], "commits": 1, "day": "2025-11-17", "deleted": 8}, {"added": 43, "authors": ["Ari Vale"], "commits": 1, "day": "2025-11-20", "deleted": 11}, {"added": 61, "authors": ["Ari Vale", "Mika Hart"], "commits": 2, "day": "2025-11-24", "deleted": 22}, {"added": 18, "authors": ["Mika Hart"], "commits": 1, "day": "2025-11-26", "deleted": 11}, {"added": 33, "authors": ["Ari Vale"], "commits": 1, "day": "2025-12-01", "deleted": 15}, {"added": 92, "authors": ["Ari Vale", "Eli Moss", "Mika Hart", "Ren Silva"], "commits": 4, "day": "2025-12-02", "deleted": 26}, {"added": 39, "authors": ["Sam Reed"], "commits": 2, "day": "2025-12-03", "deleted": 14}, {"added": 20, "authors": ["Ren Silva"], "commits": 1, "day": "2025-12-04", "deleted": 5}, {"added": 64, "authors": ["Ari Vale", "Ren Silva"], "commits": 2, "day": "2025-12-05", "deleted": 23}, {"added": 12, "authors": ["Ari Vale"], "commits": 1, "day": "2025-12-08", "deleted": 10}, {"added": 32, "authors": ["Noa Lin"], "commits": 1, "day": "2025-12-10", "deleted": 8}, {"added": 26, "authors": ["Ren Silva"], "commits": 1, "day": "2025-12-12", "deleted": 5}, {"added": 29, "authors": ["Eli Moss"], "commits": 1, "day": "2025-12-15", "deleted": 11}, {"added": 37, "authors": ["Ari Vale", "Ren Silva"], "commits": 2, "day": "2025-12-18", "deleted": 18}, {"added": 24, "authors": ["Mika Hart"], "commits": 1, "day": "2025-12-19", "deleted": 5}, {"added": 31, "authors": ["Ari Vale"], "commits": 1, "day": "2025-12-24", "deleted": 8}, {"added": 35, "authors": ["Noa Lin"], "commits": 1, "day": "2025-12-25", "deleted": 9}, {"added": 47, "authors": ["Noa Lin"], "commits": 3, "day": "2025-12-26", "deleted": 17}, {"added": 27, "authors": ["Ari Vale"], "commits": 1, "day": "2025-12-30", "deleted": 4}], "directories": [{"commits": 242, "contributors": 6, "dominant": 0.2644628099173554, "hhi": 0.1877262482070897, "path": "tests"}, {"commits": 207, "contributors": 6, "dominant": 0.27053140096618356, "hhi": 0.20385539919251322, "path": "api"}, {"commits": 194, "contributors": 6, "dominant": 0.28865979381443296, "hhi": 0.20661069189074288, "path": "db"}, {"commits": 121, "contributors": 6, "dominant": 0.4049586776859504, "hhi": 0.2646677139539649, "path": "orders"}, {"commits": 113, "contributors": 6, "dominant": 0.584070796460177, "hhi": 0.376301981361109, "path": "auth"}, {"commits": 102, "contributors": 6, "dominant": 0.28431372549019607, "hhi": 0.20088427527873892, "path": "docs"}, {"commits": 97, "contributors": 6, "dominant": 0.31958762886597936, "hhi": 0.2288234668933999, "path": "config"}, {"commits": 70, "contributors": 6, "dominant": 0.7285714285714285, "hhi": 0.5465306122448979, "path": "billing"}, {"commits": 47, "contributors": 6, "dominant": 0.6382978723404256, "hhi": 0.4440923494794025, "path": "search"}, {"commits": 30, "contributors": 6, "dominant": 0.6666666666666666, "hhi": 0.4888888888888889, "path": "."}, {"commits": 3, "contributors": 3, "dominant": 0.3333333333333333, "hhi": 0.3333333333333333, "path": "migrations"}], "evaluation": {"coupling": {"precision": 0.445482866043613, "recall": 0.7051921079958461}, "popular": {"precision": 0.18566978193146447, "recall": 0.29361370716510904}, "seeds": 321, "test": 84, "train": 333}, "exclusions": {"changes": 54, "empty": 0, "filtered": 0, "large": 3, "merges": 0, "paths": 2}, "files": [{"added": 586, "binary": 0, "churn": 791, "churn_rank": 1.0, "commits": 96, "contributors": 6, "deleted": 205, "dominant": 0.3125, "eligible": 96, "first": "2024-10-02", "frequency_rank": 1.0, "hhi": 0.22699652777777776, "last": "2025-12-26", "months": 15, "path": "config/settings.py", "score": 100.0}, {"added": 565, "binary": 0, "churn": 747, "churn_rank": 0.9777777777777777, "commits": 89, "contributors": 6, "deleted": 182, "dominant": 0.5168539325842697, "eligible": 87, "first": "2024-10-01", "frequency_rank": 0.9888888888888889, "hhi": 0.31448049488700924, "last": "2025-12-25", "months": 14, "path": "orders/cart.py", "score": 98.44444444444444}, {"added": 586, "binary": 0, "churn": 776, "churn_rank": 0.9888888888888889, "commits": 87, "contributors": 6, "deleted": 190, "dominant": 0.5402298850574713, "eligible": 87, "first": "2024-10-02", "frequency_rank": 0.9722222222222222, "hhi": 0.335447218919276, "last": "2025-12-30", "months": 15, "path": "auth/service.py", "score": 97.88888888888889}, {"added": 551, "binary": 0, "churn": 722, "churn_rank": 0.9666666666666667, "commits": 87, "contributors": 6, "deleted": 171, "dominant": 0.5172413793103449, "eligible": 87, "first": "2024-10-02", "frequency_rank": 0.9722222222222222, "hhi": 0.31695072004227776, "last": "2025-12-26", "months": 15, "path": "api/login.py", "score": 97.0}, {"added": 537, "binary": 0, "churn": 702, "churn_rank": 0.9555555555555556, "commits": 75, "contributors": 6, "deleted": 165, "dominant": 0.41333333333333333, "eligible": 74, "first": "2024-10-10", "frequency_rank": 0.9555555555555556, "hhi": 0.2743111111111111, "last": "2025-12-25", "months": 15, "path": "db/session.py", "score": 95.55555555555556}, {"added": 445, "binary": 0, "churn": 577, "churn_rank": 0.9444444444444444, "commits": 71, "contributors": 6, "deleted": 132, "dominant": 0.3380281690140845, "eligible": 69, "first": "2024-10-01", "frequency_rank": 0.9444444444444444, "hhi": 0.23626264630033722, "last": "2025-12-30", "months": 14, "path": "db/users.py", "score": 94.44444444444444}, {"added": 413, "binary": 0, "churn": 537, "churn_rank": 0.9222222222222223, "commits": 66, "contributors": 6, "deleted": 124, "dominant": 0.4393939393939394, "eligible": 64, "first": "2024-10-01", "frequency_rank": 0.9333333333333333, "hhi": 0.2970615243342516, "last": "2025-12-03", "months": 15, "path": "orders/pricing.py", "score": 92.88888888888889}, {"added": 391, "binary": 0, "churn": 508, "churn_rank": 0.9111111111111111, "commits": 64, "contributors": 6, "deleted": 117, "dominant": 0.734375, "eligible": 64, "first": "2024-10-11", "frequency_rank": 0.9222222222222223, "hhi": 0.5546875, "last": "2025-12-19", "months": 15, "path": "billing/tax.py", "score": 91.77777777777779}, {"added": 431, "binary": 0, "churn": 543, "churn_rank": 0.9333333333333333, "commits": 61, "contributors": 6, "deleted": 112, "dominant": 0.7377049180327869, "eligible": 61, "first": "2024-10-11", "frequency_rank": 0.9, "hhi": 0.5592582639075518, "last": "2025-12-19", "months": 15, "path": "billing/invoice.py", "score": 91.33333333333333}, {"added": 405, "binary": 0, "churn": 501, "churn_rank": 0.9, "commits": 63, "contributors": 6, "deleted": 96, "dominant": 0.5079365079365079, "eligible": 63, "first": "2024-10-02", "frequency_rank": 0.9111111111111111, "hhi": 0.3081380700428319, "last": "2025-12-26", "months": 14, "path": "tests/test_login.py", "score": 90.66666666666667}, {"added": 375, "binary": 0, "churn": 482, "churn_rank": 0.8888888888888888, "commits": 60, "contributors": 6, "deleted": 107, "dominant": 0.6333333333333333, "eligible": 59, "first": "2024-10-11", "frequency_rank": 0.8888888888888888, "hhi": 0.4311111111111111, "last": "2025-12-25", "months": 13, "path": "api/checkout.py", "score": 88.88888888888889}, {"added": 358, "binary": 0, "churn": 472, "churn_rank": 0.8777777777777778, "commits": 59, "contributors": 6, "deleted": 114, "dominant": 0.4067796610169492, "eligible": 57, "first": "2024-10-01", "frequency_rank": 0.8777777777777778, "hhi": 0.24159724217178974, "last": "2025-12-26", "months": 14, "path": "docs/api.md", "score": 87.77777777777777}, {"added": 355, "binary": 0, "churn": 461, "churn_rank": 0.8666666666666667, "commits": 56, "contributors": 6, "deleted": 106, "dominant": 0.6607142857142857, "eligible": 56, "first": "2024-10-02", "frequency_rank": 0.8666666666666667, "hhi": 0.4630102040816326, "last": "2025-12-26", "months": 15, "path": "auth/tokens.py", "score": 86.66666666666667}, {"added": 287, "binary": 0, "churn": 383, "churn_rank": 0.8333333333333334, "commits": 47, "contributors": 6, "deleted": 96, "dominant": 0.40425531914893614, "eligible": 47, "first": "2024-10-31", "frequency_rank": 0.85, "hhi": 0.25758261656858306, "last": "2025-12-26", "months": 12, "path": "docs/deploy.md", "score": 84.33333333333334}, {"added": 269, "binary": 0, "churn": 374, "churn_rank": 0.8222222222222222, "commits": 47, "contributors": 6, "deleted": 105, "dominant": 0.5957446808510638, "eligible": 45, "first": "2024-10-01", "frequency_rank": 0.85, "hhi": 0.39701222272521497, "last": "2025-12-25", "months": 13, "path": "tests/test_cart.py", "score": 83.88888888888889}, {"added": 302, "binary": 0, "churn": 394, "churn_rank": 0.8444444444444444, "commits": 46, "contributors": 6, "deleted": 92, "dominant": 0.7391304347826086, "eligible": 46, "first": "2024-10-11", "frequency_rank": 0.8333333333333334, "hhi": 0.5604914933837428, "last": "2025-12-19", "months": 14, "path": "tests/test_tax.py", "score": 83.77777777777777}, {"added": 319, "binary": 0, "churn": 412, "churn_rank": 0.8555555555555555, "commits": 44, "contributors": 6, "deleted": 93, "dominant": 0.6363636363636364, "eligible": 44, "first": "2024-10-11", "frequency_rank": 0.8222222222222222, "hhi": 0.4452479338842975, "last": "2025-11-14", "months": 13, "path": "search/index.py", "score": 83.55555555555554}, {"added": 262, "binary": 0, "churn": 341, "churn_rank": 0.8111111111111111, "commits": 41, "contributors": 6, "deleted": 79, "dominant": 0.34146341463414637, "eligible": 41, "first": "2024-10-15", "frequency_rank": 0.8111111111111111, "hhi": 0.2218917311124331, "last": "2025-12-04", "months": 14, "path": "docs/setup.md", "score": 81.11111111111111}, {"added": 248, "binary": 0, "churn": 323, "churn_rank": 0.8, "commits": 40, "contributors": 6, "deleted": 75, "dominant": 0.6, "eligible": 40, "first": "2024-10-16", "frequency_rank": 0.8, "hhi": 0.40375, "last": "2025-11-14", "months": 13, "path": "api/search.py", "score": 80.0}, {"added": 206, "binary": 0, "churn": 268, "churn_rank": 0.7666666666666667, "commits": 33, "contributors": 6, "deleted": 62, "dominant": 0.6363636363636364, "eligible": 33, "first": "2024-10-31", "frequency_rank": 0.7833333333333333, "hhi": 0.4361799816345271, "last": "2025-10-23", "months": 12, "path": "config/defaults.toml", "score": 77.66666666666666}, {"added": 210, "binary": 0, "churn": 273, "churn_rank": 0.7833333333333333, "commits": 32, "contributors": 5, "deleted": 63, "dominant": 0.59375, "eligible": 32, "first": "2024-10-22", "frequency_rank": 0.7666666666666667, "hhi": 0.40234375, "last": "2025-12-15", "months": 14, "path": "db/schema.sql", "score": 77.33333333333334}, {"added": 205, "binary": 0, "churn": 257, "churn_rank": 0.7555555555555555, "commits": 33, "contributors": 6, "deleted": 52, "dominant": 0.6363636363636364, "eligible": 33, "first": "2024-10-16", "frequency_rank": 0.7833333333333333, "hhi": 0.43985307621671255, "last": "2025-11-14", "months": 12, "path": "tests/test_search.py", "score": 77.22222222222221}, {"added": 213, "binary": 0, "churn": 273, "churn_rank": 0.7833333333333333, "commits": 28, "contributors": 6, "deleted": 60, "dominant": 0.75, "eligible": 28, "first": "2024-11-06", "frequency_rank": 0.7333333333333333, "hhi": 0.576530612244898, "last": "2025-12-30", "months": 11, "path": "auth/policy.py", "score": 75.33333333333333}, {"added": 191, "binary": 0, "churn": 252, "churn_rank": 0.7333333333333333, "commits": 31, "contributors": 5, "deleted": 61, "dominant": 0.7096774193548387, "eligible": 30, "first": "2024-10-11", "frequency_rank": 0.7555555555555555, "hhi": 0.5275754422476588, "last": "2025-12-15", "months": 14, "path": "tests/test_db.py", "score": 74.66666666666666}, {"added": 175, "binary": 0, "churn": 236, "churn_rank": 0.7055555555555556, "commits": 30, "contributors": 6, "deleted": 61, "dominant": 0.6666666666666666, "eligible": 30, "first": "2024-10-15", "frequency_rank": 0.7444444444444445, "hhi": 0.4888888888888889, "last": "2025-12-26", "months": 12, "path": "README.md", "score": 72.88888888888889}, {"added": 195, "binary": 0, "churn": 255, "churn_rank": 0.7444444444444445, "commits": 27, "contributors": 5, "deleted": 60, "dominant": 0.6296296296296297, "eligible": 27, "first": "2024-10-02", "frequency_rank": 0.7111111111111111, "hhi": 0.4320987654320988, "last": "2025-12-03", "months": 12, "path": "db/products.py", "score": 72.44444444444444}, {"added": 180, "binary": 0, "churn": 241, "churn_rank": 0.7222222222222222, "commits": 27, "contributors": 6, "deleted": 61, "dominant": 0.6666666666666666, "eligible": 27, "first": "2024-10-11", "frequency_rank": 0.7111111111111111, "hhi": 0.47050754458161864, "last": "2025-11-03", "months": 12, "path": "search/rank.py", "score": 71.55555555555556}, {"added": 187, "binary": 0, "churn": 236, "churn_rank": 0.7055555555555556, "commits": 27, "contributors": 4, "deleted": 49, "dominant": 0.7777777777777778, "eligible": 27, "first": "2024-11-04", "frequency_rank": 0.7111111111111111, "hhi": 0.6241426611796982, "last": "2025-11-24", "months": 10, "path": "api/payments.py", "score": 70.88888888888889}, {"added": 171, "binary": 0, "churn": 202, "churn_rank": 0.6777777777777778, "commits": 25, "contributors": 6, "deleted": 31, "dominant": 0.52, "eligible": 24, "first": "2024-10-01", "frequency_rank": 0.6888888888888889, "hhi": 0.32480000000000003, "last": "2025-12-25", "months": 11, "path": "orders/discounts.py", "score": 68.44444444444444}, {"added": 175, "binary": 0, "churn": 215, "churn_rank": 0.6888888888888889, "commits": 22, "contributors": 6, "deleted": 40, "dominant": 0.5, "eligible": 22, "first": "2024-10-31", "frequency_rank": 0.6611111111111111, "hhi": 0.3140495867768595, "last": "2025-10-23", "months": 11, "path": "tests/test_config.py", "score": 67.22222222222223}, {"added": 118, "binary": 0, "churn": 157, "churn_rank": 0.6444444444444445, "commits": 24, "contributors": 4, "deleted": 39, "dominant": 0.7916666666666666, "eligible": 24, "first": "2024-11-28", "frequency_rank": 0.6777777777777778, "hhi": 0.6458333333333333, "last": "2025-11-24", "months": 10, "path": "db/payments.py", "score": 66.44444444444446}, {"added": 133, "binary": 0, "churn": 182, "churn_rank": 0.6666666666666666, "commits": 22, "contributors": 5, "deleted": 49, "dominant": 0.6818181818181818, "eligible": 22, "first": "2024-10-11", "frequency_rank": 0.6611111111111111, "hhi": 0.4958677685950413, "last": "2025-12-15", "months": 14, "path": "db/migrate.py", "score": 66.33333333333333}, {"added": 137, "binary": 0, "churn": 166, "churn_rank": 0.6555555555555556, "commits": 18, "contributors": 6, "deleted": 29, "dominant": 0.5, "eligible": 18, "first": "2025-04-21", "frequency_rank": 0.6444444444444445, "hhi": 0.3395061728395062, "last": "2025-12-26", "months": 6, "path": "docs/quickstart.md", "score": 64.88888888888889}, {"added": 116, "binary": 0, "churn": 154, "churn_rank": 0.6333333333333333, "commits": 17, "contributors": 4, "deleted": 38, "dominant": 0.5882352941176471, "eligible": 17, "first": "2024-10-23", "frequency_rank": 0.6333333333333333, "hhi": 0.4048442906574395, "last": "2025-10-22", "months": 8, "path": "db/query.py", "score": 63.33333333333333}, {"added": 121, "binary": 0, "churn": 145, "churn_rank": 0.6222222222222222, "commits": 16, "contributors": 5, "deleted": 24, "dominant": 0.625, "eligible": 15, "first": "2024-10-01", "frequency_rank": 0.6222222222222222, "hhi": 0.4296875, "last": "2025-04-08", "months": 7, "path": "docs/intro.md", "score": 62.22222222222222}, {"added": 33, "binary": 0, "churn": 40, "churn_rank": 0.6111111111111112, "commits": 3, "contributors": 3, "deleted": 7, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v024.sql", "score": 43.111111111111114}, {"added": 28, "binary": 0, "churn": 36, "churn_rank": 0.6, "commits": 3, "contributors": 3, "deleted": 8, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v047.sql", "score": 42.666666666666664}, {"added": 31, "binary": 0, "churn": 35, "churn_rank": 0.5833333333333334, "commits": 3, "contributors": 3, "deleted": 4, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v013.sql", "score": 42.00000000000001}, {"added": 28, "binary": 0, "churn": 35, "churn_rank": 0.5833333333333334, "commits": 3, "contributors": 3, "deleted": 7, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v049.sql", "score": 42.00000000000001}, {"added": 31, "binary": 0, "churn": 33, "churn_rank": 0.5666666666666667, "commits": 3, "contributors": 3, "deleted": 2, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v051.sql", "score": 41.333333333333336}, {"added": 25, "binary": 0, "churn": 32, "churn_rank": 0.5555555555555556, "commits": 3, "contributors": 3, "deleted": 7, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v038.sql", "score": 40.88888888888889}, {"added": 24, "binary": 0, "churn": 31, "churn_rank": 0.5388888888888889, "commits": 3, "contributors": 3, "deleted": 7, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v007.sql", "score": 40.22222222222223}, {"added": 25, "binary": 0, "churn": 31, "churn_rank": 0.5388888888888889, "commits": 3, "contributors": 3, "deleted": 6, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v036.sql", "score": 40.22222222222223}, {"added": 24, "binary": 0, "churn": 29, "churn_rank": 0.5222222222222223, "commits": 3, "contributors": 3, "deleted": 5, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v028.sql", "score": 39.55555555555556}, {"added": 20, "binary": 0, "churn": 28, "churn_rank": 0.4777777777777778, "commits": 3, "contributors": 3, "deleted": 8, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v005.sql", "score": 37.77777777777778}, {"added": 22, "binary": 0, "churn": 28, "churn_rank": 0.4777777777777778, "commits": 3, "contributors": 3, "deleted": 6, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v006.sql", "score": 37.77777777777778}, {"added": 25, "binary": 0, "churn": 28, "churn_rank": 0.4777777777777778, "commits": 3, "contributors": 3, "deleted": 3, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v010.sql", "score": 37.77777777777778}, {"added": 25, "binary": 0, "churn": 28, "churn_rank": 0.4777777777777778, "commits": 3, "contributors": 3, "deleted": 3, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v016.sql", "score": 37.77777777777778}, {"added": 21, "binary": 0, "churn": 28, "churn_rank": 0.4777777777777778, "commits": 3, "contributors": 3, "deleted": 7, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v019.sql", "score": 37.77777777777778}, {"added": 24, "binary": 0, "churn": 28, "churn_rank": 0.4777777777777778, "commits": 3, "contributors": 3, "deleted": 4, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v042.sql", "score": 37.77777777777778}, {"added": 23, "binary": 0, "churn": 28, "churn_rank": 0.4777777777777778, "commits": 3, "contributors": 3, "deleted": 5, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v046.sql", "score": 37.77777777777778}, {"added": 24, "binary": 0, "churn": 27, "churn_rank": 0.43333333333333335, "commits": 3, "contributors": 3, "deleted": 3, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v008.sql", "score": 36.0}, {"added": 24, "binary": 0, "churn": 26, "churn_rank": 0.4111111111111111, "commits": 3, "contributors": 3, "deleted": 2, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v009.sql", "score": 35.111111111111114}, {"added": 20, "binary": 0, "churn": 26, "churn_rank": 0.4111111111111111, "commits": 3, "contributors": 3, "deleted": 6, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v030.sql", "score": 35.111111111111114}, {"added": 20, "binary": 0, "churn": 26, "churn_rank": 0.4111111111111111, "commits": 3, "contributors": 3, "deleted": 6, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v034.sql", "score": 35.111111111111114}, {"added": 22, "binary": 0, "churn": 25, "churn_rank": 0.37777777777777777, "commits": 3, "contributors": 3, "deleted": 3, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v012.sql", "score": 33.77777777777778}, {"added": 24, "binary": 0, "churn": 25, "churn_rank": 0.37777777777777777, "commits": 3, "contributors": 3, "deleted": 1, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v020.sql", "score": 33.77777777777778}, {"added": 23, "binary": 0, "churn": 25, "churn_rank": 0.37777777777777777, "commits": 3, "contributors": 3, "deleted": 2, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v032.sql", "score": 33.77777777777778}, {"added": 22, "binary": 0, "churn": 24, "churn_rank": 0.35555555555555557, "commits": 3, "contributors": 3, "deleted": 2, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v040.sql", "score": 32.88888888888889}, {"added": 19, "binary": 0, "churn": 23, "churn_rank": 0.3111111111111111, "commits": 3, "contributors": 3, "deleted": 4, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v015.sql", "score": 31.11111111111111}, {"added": 20, "binary": 0, "churn": 23, "churn_rank": 0.3111111111111111, "commits": 3, "contributors": 3, "deleted": 3, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v022.sql", "score": 31.11111111111111}, {"added": 21, "binary": 0, "churn": 23, "churn_rank": 0.3111111111111111, "commits": 3, "contributors": 3, "deleted": 2, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v023.sql", "score": 31.11111111111111}, {"added": 16, "binary": 0, "churn": 23, "churn_rank": 0.3111111111111111, "commits": 3, "contributors": 3, "deleted": 7, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v027.sql", "score": 31.11111111111111}, {"added": 21, "binary": 0, "churn": 23, "churn_rank": 0.3111111111111111, "commits": 3, "contributors": 3, "deleted": 2, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v031.sql", "score": 31.11111111111111}, {"added": 18, "binary": 0, "churn": 23, "churn_rank": 0.3111111111111111, "commits": 3, "contributors": 3, "deleted": 5, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v053.sql", "score": 31.11111111111111}, {"added": 17, "binary": 0, "churn": 23, "churn_rank": 0.3111111111111111, "commits": 3, "contributors": 3, "deleted": 6, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v054.sql", "score": 31.11111111111111}, {"added": 20, "binary": 0, "churn": 22, "churn_rank": 0.2611111111111111, "commits": 3, "contributors": 3, "deleted": 2, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v014.sql", "score": 29.11111111111111}, {"added": 18, "binary": 0, "churn": 21, "churn_rank": 0.23333333333333334, "commits": 3, "contributors": 3, "deleted": 3, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v001.sql", "score": 28.000000000000004}, {"added": 15, "binary": 0, "churn": 21, "churn_rank": 0.23333333333333334, "commits": 3, "contributors": 3, "deleted": 6, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v025.sql", "score": 28.000000000000004}, {"added": 17, "binary": 0, "churn": 21, "churn_rank": 0.23333333333333334, "commits": 3, "contributors": 3, "deleted": 4, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v048.sql", "score": 28.000000000000004}, {"added": 16, "binary": 0, "churn": 20, "churn_rank": 0.19444444444444445, "commits": 3, "contributors": 3, "deleted": 4, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v035.sql", "score": 26.44444444444445}, {"added": 16, "binary": 0, "churn": 20, "churn_rank": 0.19444444444444445, "commits": 3, "contributors": 3, "deleted": 4, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v037.sql", "score": 26.44444444444445}, {"added": 15, "binary": 0, "churn": 20, "churn_rank": 0.19444444444444445, "commits": 3, "contributors": 3, "deleted": 5, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v039.sql", "score": 26.44444444444445}, {"added": 18, "binary": 0, "churn": 20, "churn_rank": 0.19444444444444445, "commits": 3, "contributors": 3, "deleted": 2, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v050.sql", "score": 26.44444444444445}, {"added": 16, "binary": 0, "churn": 19, "churn_rank": 0.16666666666666666, "commits": 3, "contributors": 3, "deleted": 3, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v018.sql", "score": 25.333333333333336}, {"added": 15, "binary": 0, "churn": 18, "churn_rank": 0.15, "commits": 3, "contributors": 3, "deleted": 3, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v026.sql", "score": 24.666666666666668}, {"added": 16, "binary": 0, "churn": 18, "churn_rank": 0.15, "commits": 3, "contributors": 3, "deleted": 2, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v041.sql", "score": 24.666666666666668}, {"added": 11, "binary": 0, "churn": 17, "churn_rank": 0.12777777777777777, "commits": 3, "contributors": 3, "deleted": 6, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v004.sql", "score": 23.77777777777778}, {"added": 12, "binary": 0, "churn": 17, "churn_rank": 0.12777777777777777, "commits": 3, "contributors": 3, "deleted": 5, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v021.sql", "score": 23.77777777777778}, {"added": 13, "binary": 0, "churn": 16, "churn_rank": 0.10555555555555556, "commits": 3, "contributors": 3, "deleted": 3, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v017.sql", "score": 22.88888888888889}, {"added": 10, "binary": 0, "churn": 16, "churn_rank": 0.10555555555555556, "commits": 3, "contributors": 3, "deleted": 6, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v033.sql", "score": 22.88888888888889}, {"added": 9, "binary": 0, "churn": 15, "churn_rank": 0.08333333333333333, "commits": 3, "contributors": 3, "deleted": 6, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v000.sql", "score": 22.0}, {"added": 9, "binary": 0, "churn": 15, "churn_rank": 0.08333333333333333, "commits": 3, "contributors": 3, "deleted": 6, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v044.sql", "score": 22.0}, {"added": 13, "binary": 0, "churn": 13, "churn_rank": 0.06111111111111111, "commits": 3, "contributors": 3, "deleted": 0, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v003.sql", "score": 21.11111111111111}, {"added": 7, "binary": 0, "churn": 13, "churn_rank": 0.06111111111111111, "commits": 3, "contributors": 3, "deleted": 6, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v043.sql", "score": 21.11111111111111}, {"added": 8, "binary": 0, "churn": 12, "churn_rank": 0.03888888888888889, "commits": 3, "contributors": 3, "deleted": 4, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v002.sql", "score": 20.22222222222222}, {"added": 9, "binary": 0, "churn": 12, "churn_rank": 0.03888888888888889, "commits": 3, "contributors": 3, "deleted": 3, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v052.sql", "score": 20.22222222222222}, {"added": 10, "binary": 0, "churn": 11, "churn_rank": 0.011111111111111112, "commits": 3, "contributors": 3, "deleted": 1, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v011.sql", "score": 19.11111111111111}, {"added": 8, "binary": 0, "churn": 11, "churn_rank": 0.011111111111111112, "commits": 3, "contributors": 3, "deleted": 3, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v029.sql", "score": 19.11111111111111}, {"added": 9, "binary": 0, "churn": 11, "churn_rank": 0.011111111111111112, "commits": 3, "contributors": 3, "deleted": 2, "dominant": 0.3333333333333333, "eligible": 0, "first": "2024-10-01", "frequency_rank": 0.3111111111111111, "hhi": 0.3333333333333333, "last": "2025-11-03", "months": 3, "path": "migrations/v045.sql", "score": 19.11111111111111}, {"added": 11, "binary": 0, "churn": 22, "churn_rank": 0.2611111111111111, "commits": 2, "contributors": 2, "deleted": 11, "dominant": 0.5, "eligible": 1, "first": "2024-10-01", "frequency_rank": 0.0, "hhi": 0.5, "last": "2025-08-22", "months": 2, "path": "auth/legacy.py", "score": 10.444444444444445}], "monthly": [{"files": 87, "month": "2024-10", "pairs": 57}, {"files": 31, "month": "2024-11", "pairs": 58}, {"files": 32, "month": "2024-12", "pairs": 58}, {"files": 30, "month": "2025-01", "pairs": 51}, {"files": 33, "month": "2025-02", "pairs": 59}, {"files": 23, "month": "2025-03", "pairs": 34}, {"files": 33, "month": "2025-04", "pairs": 64}, {"files": 82, "month": "2025-05", "pairs": 55}, {"files": 32, "month": "2025-06", "pairs": 64}, {"files": 32, "month": "2025-07", "pairs": 57}, {"files": 30, "month": "2025-08", "pairs": 59}, {"files": 31, "month": "2025-09", "pairs": 59}, {"files": 29, "month": "2025-10", "pairs": 55}, {"files": 81, "month": "2025-11", "pairs": 50}, {"files": 25, "month": "2025-12", "pairs": 46}], "pairs": [{"a": "api/search.py", "ab": 0.925, "b": "search/index.py", "ba": 0.8409090909090909, "count_a": 40, "count_b": 44, "jaccard": 0.7872340425531915, "lift": 8.766477272727272, "shared": 37, "support": 0.08872901678657075}, {"a": "billing/invoice.py", "ab": 0.9016393442622951, "b": "billing/tax.py", "ba": 0.859375, "count_a": 61, "count_b": 64, "jaccard": 0.7857142857142857, "lift": 5.874743852459017, "shared": 55, "support": 0.13189448441247004}, {"a": "search/index.py", "ab": 0.7045454545454546, "b": "tests/test_search.py", "ba": 0.9393939393939394, "count_a": 44, "count_b": 33, "jaccard": 0.6739130434782609, "lift": 8.902892561983471, "shared": 31, "support": 0.07434052757793765}, {"a": "api/search.py", "ab": 0.725, "b": "tests/test_search.py", "ba": 0.8787878787878788, "count_a": 40, "count_b": 33, "jaccard": 0.6590909090909091, "lift": 9.161363636363637, "shared": 29, "support": 0.06954436450839328}, {"a": "auth/service.py", "ab": 0.6781609195402298, "b": "tests/test_login.py", "ba": 0.9365079365079365, "count_a": 87, "count_b": 63, "jaccard": 0.6483516483516484, "lift": 4.488779419813903, "shared": 59, "support": 0.14148681055155876}, {"a": "api/login.py", "ab": 0.7701149425287356, "b": "auth/service.py", "ba": 0.7701149425287356, "count_a": 87, "count_b": 87, "jaccard": 0.6261682242990654, "lift": 3.69124058660325, "shared": 67, "support": 0.1606714628297362}, {"a": "billing/invoice.py", "ab": 0.6721311475409836, "b": "tests/test_tax.py", "ba": 0.8913043478260869, "count_a": 61, "count_b": 46, "jaccard": 0.6212121212121212, "lift": 6.093014967925873, "shared": 41, "support": 0.09832134292565947}, {"a": "billing/tax.py", "ab": 0.640625, "b": "tests/test_tax.py", "ba": 0.8913043478260869, "count_a": 64, "count_b": 46, "jaccard": 0.5942028985507246, "lift": 5.807404891304348, "shared": 41, "support": 0.09832134292565947}, {"a": "db/schema.sql", "ab": 0.71875, "b": "tests/test_db.py", "ba": 0.7666666666666667, "count_a": 32, "count_b": 30, "jaccard": 0.5897435897435898, "lift": 9.990625, "shared": 23, "support": 0.05515587529976019}, {"a": "api/checkout.py", "ab": 0.8983050847457628, "b": "orders/cart.py", "ba": 0.6091954022988506, "count_a": 59, "count_b": 87, "jaccard": 0.5698924731182796, "lift": 4.305669199298656, "shared": 53, "support": 0.12709832134292565}, {"a": "api/login.py", "ab": 0.5977011494252874, "b": "tests/test_login.py", "ba": 0.8253968253968254, "count_a": 87, "count_b": 63, "jaccard": 0.5306122448979592, "lift": 3.9562123700054737, "shared": 52, "support": 0.12470023980815348}, {"a": "api/search.py", "ab": 0.575, "b": "search/rank.py", "ba": 0.8518518518518519, "count_a": 40, "count_b": 27, "jaccard": 0.5227272727272727, "lift": 8.880555555555556, "shared": 23, "support": 0.05515587529976019}, {"a": "search/index.py", "ab": 0.5454545454545454, "b": "search/rank.py", "ba": 0.8888888888888888, "count_a": 44, "count_b": 27, "jaccard": 0.5106382978723404, "lift": 8.424242424242424, "shared": 24, "support": 0.05755395683453238}, {"a": "api/checkout.py", "ab": 0.5932203389830508, "b": "tests/test_cart.py", "ba": 0.7777777777777778, "count_a": 59, "count_b": 45, "jaccard": 0.5072463768115942, "lift": 5.497175141242938, "shared": 35, "support": 0.08393285371702638}, {"a": "db/migrate.py", "ab": 0.8181818181818182, "b": "db/schema.sql", "ba": 0.5625, "count_a": 22, "count_b": 32, "jaccard": 0.5, "lift": 10.661931818181818, "shared": 18, "support": 0.04316546762589928}, {"a": "db/migrate.py", "ab": 0.7727272727272727, "b": "tests/test_db.py", "ba": 0.5666666666666667, "count_a": 22, "count_b": 30, "jaccard": 0.4857142857142857, "lift": 10.74090909090909, "shared": 17, "support": 0.0407673860911271}, {"a": "README.md", "ab": 0.9333333333333333, "b": "docs/api.md", "ba": 0.49122807017543857, "count_a": 30, "count_b": 57, "jaccard": 0.4745762711864407, "lift": 6.828070175438596, "shared": 28, "support": 0.0671462829736211}, {"a": "README.md", "ab": 0.5, "b": "docs/quickstart.md", "ba": 0.8333333333333334, "count_a": 30, "count_b": 18, "jaccard": 0.45454545454545453, "lift": 11.583333333333334, "shared": 15, "support": 0.03597122302158273}, {"a": "orders/cart.py", "ab": 0.47126436781609193, "b": "tests/test_cart.py", "ba": 0.9111111111111111, "count_a": 87, "count_b": 45, "jaccard": 0.45054945054945056, "lift": 4.367049808429119, "shared": 41, "support": 0.09832134292565947}, {"a": "db/query.py", "ab": 1.0, "b": "search/index.py", "ba": 0.38636363636363635, "count_a": 17, "count_b": 44, "jaccard": 0.38636363636363635, "lift": 9.477272727272727, "shared": 17, "support": 0.0407673860911271}, {"a": "config/defaults.toml", "ab": 0.6666666666666666, "b": "docs/deploy.md", "ba": 0.46808510638297873, "count_a": 33, "count_b": 47, "jaccard": 0.3793103448275862, "lift": 5.914893617021277, "shared": 22, "support": 0.05275779376498801}, {"a": "api/payments.py", "ab": 0.8888888888888888, "b": "billing/invoice.py", "ba": 0.39344262295081966, "count_a": 27, "count_b": 61, "jaccard": 0.375, "lift": 6.076502732240437, "shared": 24, "support": 0.05755395683453238}, {"a": "config/defaults.toml", "ab": 0.45454545454545453, "b": "tests/test_config.py", "ba": 0.6818181818181818, "count_a": 33, "count_b": 22, "jaccard": 0.375, "lift": 8.615702479338843, "shared": 15, "support": 0.03597122302158273}, {"a": "search/rank.py", "ab": 0.5925925925925926, "b": "tests/test_search.py", "ba": 0.48484848484848486, "count_a": 27, "count_b": 33, "jaccard": 0.36363636363636365, "lift": 7.488215488215488, "shared": 16, "support": 0.03836930455635491}, {"a": "db/schema.sql", "ab": 0.875, "b": "db/session.py", "ba": 0.3783783783783784, "count_a": 32, "count_b": 74, "jaccard": 0.358974358974359, "lift": 4.930743243243243, "shared": 28, "support": 0.0671462829736211}, {"a": "api/payments.py", "ab": 0.8888888888888888, "b": "billing/tax.py", "ba": 0.375, "count_a": 27, "count_b": 64, "jaccard": 0.3582089552238806, "lift": 5.791666666666667, "shared": 24, "support": 0.05755395683453238}, {"a": "billing/tax.py", "ab": 0.359375, "b": "db/payments.py", "ba": 0.9583333333333334, "count_a": 64, "count_b": 24, "jaccard": 0.35384615384615387, "lift": 6.244140625, "shared": 23, "support": 0.05515587529976019}, {"a": "api/payments.py", "ab": 0.7037037037037037, "b": "tests/test_tax.py", "ba": 0.41304347826086957, "count_a": 27, "count_b": 46, "jaccard": 0.35185185185185186, "lift": 6.379227053140097, "shared": 19, "support": 0.045563549160671464}, {"a": "db/query.py", "ab": 0.7647058823529411, "b": "tests/test_search.py", "ba": 0.3939393939393939, "count_a": 17, "count_b": 33, "jaccard": 0.35135135135135137, "lift": 9.663101604278076, "shared": 13, "support": 0.03117505995203837}, {"a": "auth/service.py", "ab": 0.45977011494252873, "b": "db/users.py", "ba": 0.5797101449275363, "count_a": 87, "count_b": 69, "jaccard": 0.3448275862068966, "lift": 2.7786106946526736, "shared": 40, "support": 0.09592326139088729}, {"a": "api/checkout.py", "ab": 0.3728813559322034, "b": "db/products.py", "ba": 0.8148148148148148, "count_a": 59, "count_b": 27, "jaccard": 0.34375, "lift": 5.75894538606403, "shared": 22, "support": 0.05275779376498801}, {"a": "db/products.py", "ab": 0.48148148148148145, "b": "orders/discounts.py", "ba": 0.5416666666666666, "count_a": 27, "count_b": 24, "jaccard": 0.34210526315789475, "lift": 8.36574074074074, "shared": 13, "support": 0.03117505995203837}, {"a": "api/checkout.py", "ab": 0.3559322033898305, "b": "orders/discounts.py", "ba": 0.875, "count_a": 59, "count_b": 24, "jaccard": 0.3387096774193548, "lift": 6.184322033898305, "shared": 21, "support": 0.050359712230215826}, {"a": "api/checkout.py", "ab": 0.5254237288135594, "b": "orders/pricing.py", "ba": 0.484375, "count_a": 59, "count_b": 64, "jaccard": 0.33695652173913043, "lift": 3.4234639830508473, "shared": 31, "support": 0.07434052757793765}, {"a": "db/session.py", "ab": 0.35135135135135137, "b": "tests/test_db.py", "ba": 0.8666666666666667, "count_a": 74, "count_b": 30, "jaccard": 0.3333333333333333, "lift": 4.883783783783784, "shared": 26, "support": 0.06235011990407674}, {"a": "config/defaults.toml", "ab": 0.9696969696969697, "b": "config/settings.py", "ba": 0.3333333333333333, "count_a": 33, "count_b": 96, "jaccard": 0.32989690721649484, "lift": 4.212121212121212, "shared": 32, "support": 0.07673860911270983}, {"a": "billing/invoice.py", "ab": 0.3442622950819672, "b": "db/payments.py", "ba": 0.875, "count_a": 61, "count_b": 24, "jaccard": 0.328125, "lift": 5.98155737704918, "shared": 21, "support": 0.050359712230215826}, {"a": "README.md", "ab": 0.36666666666666664, "b": "docs/intro.md", "ba": 0.7333333333333333, "count_a": 30, "count_b": 15, "jaccard": 0.3235294117647059, "lift": 10.193333333333333, "shared": 11, "support": 0.026378896882494004}, {"a": "auth/policy.py", "ab": 0.9642857142857143, "b": "auth/service.py", "ba": 0.3103448275862069, "count_a": 28, "count_b": 87, "jaccard": 0.3068181818181818, "lift": 4.62192118226601, "shared": 27, "support": 0.06474820143884892}, {"a": "billing/tax.py", "ab": 0.46875, "b": "orders/pricing.py", "ba": 0.46875, "count_a": 64, "count_b": 64, "jaccard": 0.30612244897959184, "lift": 3.05419921875, "shared": 30, "support": 0.07194244604316546}, {"a": "api/login.py", "ab": 0.3793103448275862, "b": "auth/tokens.py", "ba": 0.5892857142857143, "count_a": 87, "count_b": 56, "jaccard": 0.3, "lift": 2.8245073891625614, "shared": 33, "support": 0.07913669064748201}, {"a": "db/payments.py", "ab": 0.6666666666666666, "b": "tests/test_tax.py", "ba": 0.34782608695652173, "count_a": 24, "count_b": 46, "jaccard": 0.2962962962962963, "lift": 6.043478260869565, "shared": 16, "support": 0.03836930455635491}, {"a": "api/search.py", "ab": 0.325, "b": "db/query.py", "ba": 0.7647058823529411, "count_a": 40, "count_b": 17, "jaccard": 0.29545454545454547, "lift": 7.972058823529411, "shared": 13, "support": 0.03117505995203837}, {"a": "auth/service.py", "ab": 0.367816091954023, "b": "auth/tokens.py", "ba": 0.5714285714285714, "count_a": 87, "count_b": 56, "jaccard": 0.2882882882882883, "lift": 2.7389162561576357, "shared": 32, "support": 0.07673860911270983}, {"a": "config/settings.py", "ab": 0.3333333333333333, "b": "docs/deploy.md", "ba": 0.6808510638297872, "count_a": 96, "count_b": 47, "jaccard": 0.2882882882882883, "lift": 2.9574468085106385, "shared": 32, "support": 0.07673860911270983}, {"a": "db/products.py", "ab": 0.9259259259259259, "b": "orders/cart.py", "ba": 0.28735632183908044, "count_a": 27, "count_b": 87, "jaccard": 0.2808988764044944, "lift": 4.438058748403576, "shared": 25, "support": 0.05995203836930456}, {"a": "db/migrate.py", "ab": 0.9545454545454546, "b": "db/session.py", "ba": 0.28378378378378377, "count_a": 22, "count_b": 74, "jaccard": 0.28, "lift": 5.378992628992629, "shared": 21, "support": 0.050359712230215826}, {"a": "orders/cart.py", "ab": 0.3793103448275862, "b": "orders/pricing.py", "ba": 0.515625, "count_a": 87, "count_b": 64, "jaccard": 0.2796610169491525, "lift": 2.4714439655172415, "shared": 33, "support": 0.07913669064748201}, {"a": "orders/discounts.py", "ab": 0.625, "b": "tests/test_cart.py", "ba": 0.3333333333333333, "count_a": 24, "count_b": 45, "jaccard": 0.2777777777777778, "lift": 5.791666666666667, "shared": 15, "support": 0.03597122302158273}, {"a": "docs/api.md", "ab": 0.2807017543859649, "b": "docs/quickstart.md", "ba": 0.8888888888888888, "count_a": 57, "count_b": 18, "jaccard": 0.2711864406779661, "lift": 6.502923976608187, "shared": 16, "support": 0.03836930455635491}, {"a": "db/users.py", "ab": 0.4057971014492754, "b": "tests/test_login.py", "ba": 0.4444444444444444, "count_a": 69, "count_b": 63, "jaccard": 0.2692307692307692, "lift": 2.685990338164251, "shared": 28, "support": 0.0671462829736211}, {"a": "auth/policy.py", "ab": 0.6785714285714286, "b": "tests/test_login.py", "ba": 0.30158730158730157, "count_a": 28, "count_b": 63, "jaccard": 0.2638888888888889, "lift": 4.491496598639456, "shared": 19, "support": 0.045563549160671464}, {"a": "db/products.py", "ab": 0.5555555555555556, "b": "tests/test_cart.py", "ba": 0.3333333333333333, "count_a": 27, "count_b": 45, "jaccard": 0.2631578947368421, "lift": 5.148148148148148, "shared": 15, "support": 0.03597122302158273}, {"a": "docs/api.md", "ab": 0.2631578947368421, "b": "docs/intro.md", "ba": 1.0, "count_a": 57, "count_b": 15, "jaccard": 0.2631578947368421, "lift": 7.315789473684211, "shared": 15, "support": 0.03597122302158273}, {"a": "billing/invoice.py", "ab": 0.4262295081967213, "b": "orders/pricing.py", "ba": 0.40625, "count_a": 61, "count_b": 64, "jaccard": 0.26262626262626265, "lift": 2.7771516393442623, "shared": 26, "support": 0.06235011990407674}, {"a": "api/login.py", "ab": 0.367816091954023, "b": "db/users.py", "ba": 0.463768115942029, "count_a": 87, "count_b": 69, "jaccard": 0.25806451612903225, "lift": 2.2228885557221387, "shared": 32, "support": 0.07673860911270983}, {"a": "db/query.py", "ab": 0.5294117647058824, "b": "search/rank.py", "ba": 0.3333333333333333, "count_a": 17, "count_b": 27, "jaccard": 0.2571428571428571, "lift": 8.176470588235293, "shared": 9, "support": 0.02158273381294964}, {"a": "docs/deploy.md", "ab": 0.2978723404255319, "b": "tests/test_config.py", "ba": 0.6363636363636364, "count_a": 47, "count_b": 22, "jaccard": 0.2545454545454545, "lift": 5.646034816247583, "shared": 14, "support": 0.03357314148681055}, {"a": "orders/pricing.py", "ab": 0.34375, "b": "tests/test_cart.py", "ba": 0.4888888888888889, "count_a": 64, "count_b": 45, "jaccard": 0.25287356321839083, "lift": 3.185416666666667, "shared": 22, "support": 0.05275779376498801}, {"a": "api/login.py", "ab": 0.26436781609195403, "b": "auth/policy.py", "ba": 0.8214285714285714, "count_a": 87, "count_b": 28, "jaccard": 0.25, "lift": 3.937192118226601, "shared": 23, "support": 0.05515587529976019}, {"a": "orders/pricing.py", "ab": 0.34375, "b": "tests/test_tax.py", "ba": 0.4782608695652174, "count_a": 64, "count_b": 46, "jaccard": 0.25, "lift": 3.1161684782608696, "shared": 22, "support": 0.05275779376498801}, {"a": "orders/cart.py", "ab": 0.25287356321839083, "b": "orders/discounts.py", "ba": 0.9166666666666666, "count_a": 87, "count_b": 24, "jaccard": 0.24719101123595505, "lift": 4.39367816091954, "shared": 22, "support": 0.05275779376498801}, {"a": "README.md", "ab": 0.4666666666666667, "b": "docs/setup.md", "ba": 0.34146341463414637, "count_a": 30, "count_b": 41, "jaccard": 0.24561403508771928, "lift": 4.746341463414634, "shared": 14, "support": 0.03357314148681055}, {"a": "auth/service.py", "ab": 0.41379310344827586, "b": "config/settings.py", "ba": 0.375, "count_a": 87, "count_b": 96, "jaccard": 0.24489795918367346, "lift": 1.7974137931034482, "shared": 36, "support": 0.08633093525179857}, {"a": "api/payments.py", "ab": 0.37037037037037035, "b": "db/payments.py", "ba": 0.4166666666666667, "count_a": 27, "count_b": 24, "jaccard": 0.24390243902439024, "lift": 6.435185185185185, "shared": 10, "support": 0.023980815347721823}, {"a": "docs/api.md", "ab": 0.3333333333333333, "b": "docs/setup.md", "ba": 0.4634146341463415, "count_a": 57, "count_b": 41, "jaccard": 0.24050632911392406, "lift": 3.3902439024390243, "shared": 19, "support": 0.045563549160671464}, {"a": "auth/tokens.py", "ab": 0.4107142857142857, "b": "tests/test_login.py", "ba": 0.36507936507936506, "count_a": 56, "count_b": 63, "jaccard": 0.23958333333333334, "lift": 2.7185374149659864, "shared": 23, "support": 0.05515587529976019}, {"a": "docs/deploy.md", "ab": 0.3617021276595745, "b": "docs/setup.md", "ba": 0.4146341463414634, "count_a": 47, "count_b": 41, "jaccard": 0.23943661971830985, "lift": 3.678775298391282, "shared": 17, "support": 0.0407673860911271}, {"a": "api/login.py", "ab": 0.39080459770114945, "b": "config/settings.py", "ba": 0.3541666666666667, "count_a": 87, "count_b": 96, "jaccard": 0.22818791946308725, "lift": 1.6975574712643677, "shared": 34, "support": 0.0815347721822542}, {"a": "config/settings.py", "ab": 0.21875, "b": "tests/test_config.py", "ba": 0.9545454545454546, "count_a": 96, "count_b": 22, "jaccard": 0.21649484536082475, "lift": 4.146306818181818, "shared": 21, "support": 0.050359712230215826}, {"a": "config/settings.py", "ab": 0.2916666666666667, "b": "tests/test_login.py", "ba": 0.4444444444444444, "count_a": 96, "count_b": 63, "jaccard": 0.21374045801526717, "lift": 1.9305555555555556, "shared": 28, "support": 0.0671462829736211}, {"a": "config/defaults.toml", "ab": 0.3939393939393939, "b": "docs/setup.md", "ba": 0.3170731707317073, "count_a": 33, "count_b": 41, "jaccard": 0.21311475409836064, "lift": 4.006651884700665, "shared": 13, "support": 0.03117505995203837}, {"a": "db/users.py", "ab": 0.391304347826087, "b": "orders/cart.py", "ba": 0.3103448275862069, "count_a": 69, "count_b": 87, "jaccard": 0.20930232558139536, "lift": 1.8755622188905547, "shared": 27, "support": 0.06474820143884892}, {"a": "config/settings.py", "ab": 0.23958333333333334, "b": "docs/setup.md", "ba": 0.5609756097560976, "count_a": 96, "count_b": 41, "jaccard": 0.20175438596491227, "lift": 2.4367378048780486, "shared": 23, "support": 0.05515587529976019}, {"a": "db/users.py", "ab": 0.2753623188405797, "b": "tests/test_cart.py", "ba": 0.4222222222222222, "count_a": 69, "count_b": 45, "jaccard": 0.2, "lift": 2.5516908212560385, "shared": 19, "support": 0.045563549160671464}], "people": [{"commits": 102, "months": 15, "name": "Ari Vale", "share": 0.24285714285714285, "touch_share": 0.25196850393700787, "touches": 448}, {"commits": 57, "months": 11, "name": "Eli Moss", "share": 0.1357142857142857, "touch_share": 0.14960629921259844, "touches": 266}, {"commits": 75, "months": 15, "name": "Mika Hart", "share": 0.17857142857142858, "touch_share": 0.1704161979752531, "touches": 303}, {"commits": 76, "months": 15, "name": "Noa Lin", "share": 0.18095238095238095, "touch_share": 0.19741282339707536, "touches": 351}, {"commits": 47, "months": 13, "name": "Ren Silva", "share": 0.11190476190476191, "touch_share": 0.09561304836895389, "touches": 170}, {"commits": 63, "months": 15, "name": "Sam Reed", "share": 0.15, "touch_share": 0.13498312710911137, "touches": 240}], "repository": "atlas-synthetic", "schema": 1, "settings": {"anonymize": false, "directories": ["node_modules", "vendor", "dist", "build", ".venv", "__pycache__", "coverage"], "evaluate": true, "exclude": [], "filenames": ["*.min.*", "*.lock", "package-lock.json", "npm-shrinkwrap.json", "pnpm-lock.yaml", "bun.lockb", "composer.lock", "go.sum", "packages.lock.json", "project.assets.json"], "frequency_weight": 0.6, "max_commits": null, "max_files": 50, "min_jaccard": 0.2, "min_lift": 1.5, "min_shared": 5, "since": null, "until": null}, "shallow": false, "summary": {"added": 11459, "binary": 0, "churn": 14842, "commits": 420, "contributors": 6, "deleted": 3383, "eligible": 417, "files": 91, "first": "2024-10-01", "last": "2025-12-30", "observed_pairs": 212, "pairs": 75, "read": 420, "single": 0, "statuses": {"A": 90, "D": 1, "M": 1686, "R": 1}}}</script>
+<script>"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const S = D.summary,
+  C = D.settings,
+  E = D.exclusions;
+const view = document.getElementById("view");
+const fileMap = new Map(D.files.map((f) => [f.path, f]));
+const num = (n) => n.toLocaleString("en-US");
+const pct = (n) => (100 * n).toFixed(1) + "%";
+const dec = (n) => n.toFixed(2);
+const lift = (n) => dec(n) + "×";
+const dayLabel = (d) =>
+  new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+const contains = (text, q) => text.toLowerCase().includes(q.toLowerCase());
+const orderText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+const icons = {
+  grid: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
+  branch: "M6 3v12m0 0a3 3 0 1 0 .01 0M18 3a3 3 0 1 0 .01 0M18 9q0 7-9 9",
+  network: "M12 2a3 3 0 1 0 .01 0M5 15a3 3 0 1 0 .01 0M19 15a3 3 0 1 0 .01 0M10 8l-4 7m8-7 4 7M8 18h8",
+  flame:
+    "M12 2c1 6-7 7-7 13a7 7 0 0 0 14 0c0-4-1-6-3-8l-1 4c0-4-2-8-3-9ZM12 14c-3 3-3 6 0 7 3-1 3-3 0-7Z",
+  target: "M12 2a10 10 0 1 0 .01 0M12 7a5 5 0 1 0 .01 0M12 11v2",
+  chart: "M3 3v18h18M6 15l4-5 4 2 6-7",
+  users: "M9 3a4 4 0 1 0 .01 0M2 21v-2a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v2M16 4q6 3 0 7m2 4q4 1 4 6",
+  book: "M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14",
+  calendar: "M3 5h18v16H3zM7 3v4m10-4v4M3 10h18",
+  moon: "M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z",
+  sun: "M12 7a5 5 0 1 0 .01 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2",
+  commit: "M1 12h6m10 0h6M12 7a5 5 0 1 0 .01 0",
+  file: "M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6",
+  churn: "M3 7h15m-4-4 4 4-4 4M21 17H6m4 4-4-4 4-4",
+  arrow: "M4 12h15m-6-6 6 6-6 6",
+  plus: "M5 12h14M12 5v14",
+  minus: "M5 12h14",
+  reset: "M4 10V4m0 0h6M14 4h6v6M4 14v6h6m4 0h6v-6",
+};
+function el(tag, cls = "", ...kids) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  n.append(...kids);
+  return n;
+}
+function svg(tag, attrs = {}) {
+  const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+  return n;
+}
+function icon(name, size = 17) {
+  const n = svg("svg", {
+    viewBox: "0 0 24 24",
+    width: size,
+    height: size,
+    fill: "none",
+    stroke: "currentColor",
+    "stroke-width": 1.75,
+    "stroke-linecap": "round",
+    "stroke-linejoin": "round",
+    "aria-hidden": true,
+  });
+  n.append(svg("path", { d: icons[name] }));
+  return n;
+}
+function btn(label, click, cls = "") {
+  const n = el("button", cls, label);
+  n.onclick = click;
+  return n;
+}
+function input(type, label, value = "") {
+  const n = el("input");
+  n.type = type;
+  n.placeholder = label;
+  n.setAttribute("aria-label", label);
+  n.value = value;
+  return n;
+}
+function select(label, entries) {
+  const n = el("select");
+  n.setAttribute("aria-label", label);
+  for (const [k, v] of entries) n.add(new Option(v, k));
+  return n;
+}
+const code = (x) => el("code", "path", x);
+const hint = (x) => el("span", "hint", x);
+const panel = (...kids) => el("section", "panel", ...kids);
+const empty = (text) => el("p", "empty", text);
+function head(label, symbol, more = "") {
+  return el("div", "line panelhead", el("h2", "line", icon(symbol, 19), label), more);
+}
+function link(text, section) {
+  const n = el("a", "line", text, icon("arrow", 15));
+  n.href = "#" + section;
+  return n;
+}
+function title(name, ...desc) {
+  view.append(el("h1", "", name), el("p", "intro", ...desc));
+}
+function track(value, cls = "") {
+  const i = el("i", cls);
+  i.style.width = 100 * value + "%";
+  return el("div", "track", i);
+}
+const palette = [
+  "#158e82",
+  "#417acc",
+  "#c17a24",
+  "#9264b2",
+  "#cf6260",
+  "#5a9553",
+  "#358ba9",
+  "#9a775e",
+  "#65728c",
+  "#b0547b",
+];
+const directory = (p) => (p.includes("/") ? p.split("/")[0] : ".");
+const modules = [...new Set(D.files.map((f) => directory(f.path)))];
+const color = (p) => palette[modules.indexOf(directory(p)) % palette.length];
+function key(path) {
+  const dot = el("i", "key");
+  dot.style.backgroundColor = color(path);
+  return dot;
+}
+let seed = D.pairs[0]?.a || D.files[0].path;
+function explore(path) {
+  seed = path;
+  if (location.hash === "#impact") render();
+  else location.hash = "impact";
+}
+const fileLink = (p) => btn(p, () => explore(p), "path link");
+const col = (key, label, format = num, text = false) => ({ key, label, format, text });
+const pathCol = (key = "path", label = "File") => col(key, label, fileLink, true);
+function table(rows, columns, sortKey, searchKeys = [], label = "Search files", limit = 15) {
+  const bar = el("div", "toolbar");
+  const search = input("search", label);
+  if (searchKeys.length) bar.append(search);
+  const t = el("table"),
+    page = el("div", "page line");
+  const box = el("div", "", bar, el("div", "scroll", t), page);
+  bar.style.display = searchKeys.length ? "flex" : "none";
+  let desc = true,
+    start = 0;
+  function refresh() {
+    const items = rows.filter(
+      (r) => !search.value || searchKeys.some((k) => contains(r[k], search.value)),
+    );
+    items.sort((a, b) => (desc ? -1 : 1) * orderText(a[sortKey], b[sortKey]));
+    const header = el("tr");
+    for (const c of columns) {
+      const on = c.key === sortKey;
+      const b = btn(c.label + (on ? (desc ? " ↓" : " ↑") : ""), () => {
+        desc = on ? !desc : !c.text;
+        sortKey = c.key;
+        start = 0;
+        refresh();
+        t.querySelector("[aria-sort] button").focus({ preventScroll: true });
+      });
+      const th = el("th", c.text ? "text" : "", b);
+      if (on) th.setAttribute("aria-sort", desc ? "descending" : "ascending");
+      header.append(th);
+    }
+    const body = el("tbody");
+    for (const item of items.slice(start, start + limit)) {
+      const tr = el("tr");
+      for (const c of columns) tr.append(el("td", c.text ? "text" : "", c.format(item[c.key], item)));
+      body.append(tr);
+    }
+    t.replaceChildren(el("thead", "", header), body);
+    page.replaceChildren(
+      items.length
+        ? num(start + 1) + "–" + num(Math.min(start + limit, items.length)) + " of " + num(items.length)
+        : "No matching results.",
+    );
+    if (items.length > limit) {
+      const prev = btn(
+          "Previous",
+          () => {
+            start -= limit;
+            refresh();
+          },
+          "push",
+        ),
+        next = btn("Next", () => {
+          start += limit;
+          refresh();
+        });
+      prev.disabled = !start;
+      next.disabled = start + limit >= items.length;
+      page.append(prev, next);
+    }
+  }
+  search.oninput = () => {
+    start = 0;
+    refresh();
+  };
+  refresh();
+  return box;
+}
+
+function monthly() {
+  const buckets = new Map();
+  const end = S.last.slice(0, 7);
+  const cursor = new Date(S.first.slice(0, 7) + "-01T00:00:00Z");
+  while (cursor.toISOString().slice(0, 7) <= end) {
+    const month = cursor.toISOString().slice(0, 7);
+    buckets.set(month, {
+      month,
+      commits: 0,
+      added: 0,
+      deleted: 0,
+      churn: 0,
+      pairs: 0,
+      files: 0,
+      authors: new Set(),
+    });
+    if (month === end) break;
+    cursor.setUTCMonth(cursor.getUTCMonth() + 1);
+  }
+  for (const m of D.monthly) Object.assign(buckets.get(m.month), m);
+  for (const d of D.daily) {
+    const b = buckets.get(d.day.slice(0, 7));
+    b.commits += d.commits;
+    b.added += d.added;
+    b.deleted += d.deleted;
+    b.churn += d.added + d.deleted;
+    for (const name of d.authors) b.authors.add(name);
+  }
+  return [...buckets.values()].map(({ authors, ...m }) => ({ ...m, contributors: authors.size }));
+}
+const months = monthly();
+function spark(values, color, label) {
+  const s = svg("svg", {
+    class: "spark",
+    viewBox: "0 0 96 34",
+    preserveAspectRatio: "none",
+    role: "img",
+    "aria-label": label,
+  });
+  const t = svg("title");
+  t.textContent = label;
+  s.append(t);
+  const peak = values.reduce((a, b) => Math.max(a, b), 1);
+  const points = values.map((v, i) => [(i * 96) / Math.max(1, values.length - 1), 32 - (v / peak) * 28]);
+  if (points.length === 1) points.push([96, points[0][1]]);
+  s.append(
+    svg("polygon", { points: "0,34 " + points.join(" ") + " 96,34", fill: color, opacity: 0.09 }),
+    svg("polyline", {
+      points: points.join(" "),
+      stroke: color,
+      fill: "none",
+      "stroke-width": 1.6,
+      "stroke-linejoin": "round",
+    }),
+  );
+  return s;
+}
+function overview() {
+  const f = D.files[0],
+    p = D.pairs[0];
+  const summary = [
+    code(f.path),
+    " has the highest hotspot score (" +
+      f.score.toFixed(1) +
+      "/100) across " +
+      num(f.commits) +
+      (f.commits === 1 ? " commit." : " commits."),
+  ];
+  if (p)
+    summary.push(
+      " The strongest pair changed together in " +
+        num(p.shared) +
+        (p.shared === 1 ? " commit." : " commits."),
+    );
+  title("Repository overview", ...summary);
+  const strip = el("div", "metrics");
+  for (const [k, name, symbol, values, description, tone] of [
+    ["commits", "Commits", "commit", months.map((m) => m.commits), "Monthly commits", "var(--accent)"],
+    [
+      "contributors",
+      "Contributors",
+      "users",
+      months.map((m) => m.contributors),
+      "Monthly active contributors",
+      "var(--blue)",
+    ],
+    [
+      "files",
+      "Files changed",
+      "file",
+      months.map((m) => m.files),
+      "Distinct files touched by month",
+      "var(--accent)",
+    ],
+    [
+      "churn",
+      "Code churn",
+      "churn",
+      months.map((m) => m.churn),
+      "Lines added and deleted by month",
+      "var(--blue)",
+    ],
+    [
+      "pairs",
+      "Coupled pairs",
+      "network",
+      months.map((m) => m.pairs),
+      "Retained pairs changing together per month",
+      "var(--accent)",
+    ],
+  ]) {
+    strip.append(
+      el(
+        "div",
+        "stat",
+        el("div", "line", icon(symbol), name),
+        el("div", "line", el("b", "", num(S[k])), spark(values, tone, description)),
+      ),
+    );
+  }
+  const graph = panel(head("Change coupling", "network", link("Explore graph", "coupling")));
+  const right = el("aside");
+  const pairs = panel(head("Strongest pairs", "network", hint("Jaccard")));
+  if (!p) pairs.append(empty("No pairs meet the evidence thresholds."));
+  for (const r of D.pairs.slice(0, 5)) {
+    const row = btn(
+      el("div", "", ...[r.a, r.b].map((path) => el("div", "line label", key(path), code(path)))),
+      () => explore(r.a),
+      "pair line",
+    );
+    row.append(el("b", "push", dec(r.jaccard)));
+    row.title = num(r.shared) + " shared commits · Open impact explorer";
+    pairs.append(row);
+  }
+  const hot = panel(head("Activity hotspots", "flame", link("All files", "hotspots")));
+  hot.classList.add("block");
+  const bars = el("div", "bars pad");
+  for (const f of D.files.slice(0, 5))
+    bars.append(fileLink(f.path), track(f.score / 100), f.score.toFixed(1));
+  hot.append(bars);
+  right.append(pairs, hot);
+  view.append(strip, el("div", "split", graph, right));
+  network(graph, D.pairs);
+}
+
+// Fixed initial positions and cooling schedule keep the same graph reproducible.
+function layout(nodes, edges, w, h) {
+  nodes.forEach((v, i) => {
+    const a = 2.4 * i;
+    v.x = Math.cos(a) * Math.sqrt(i + 1) * 20;
+    v.y = Math.sin(a) * Math.sqrt(i + 1) * 16;
+    v.vx = v.vy = 0;
+  });
+  for (let step = 0; step < 360; step++) {
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      for (const b of nodes.slice(i + 1)) {
+        const dx = b.x - a.x,
+          dy = b.y - a.y,
+          r2 = Math.max(16, dx * dx + dy * dy);
+        const f = 5400 / (r2 * Math.sqrt(r2));
+        a.vx -= dx * f;
+        a.vy -= dy * f;
+        b.vx += dx * f;
+        b.vy += dy * f;
+      }
+    }
+    for (const { a, b, p } of edges) {
+      const dx = b.x - a.x,
+        dy = b.y - a.y,
+        d = Math.max(1, Math.hypot(dx, dy));
+      const f = ((d - 62 + 24 * p.jaccard) * (0.015 + 0.066 * p.jaccard)) / d;
+      a.vx += f * dx;
+      a.vy += f * dy;
+      b.vx -= f * dx;
+      b.vy -= f * dy;
+    }
+    for (const a of nodes) {
+      a.vx = (a.vx - 0.0022 * a.x) * 0.75;
+      a.vy = (a.vy - 0.0022 * a.y) * 0.75;
+      a.x += a.vx * (1 - step / 370);
+      a.y += a.vy * (1 - step / 370);
+    }
+  }
+  for (const [k, size, pad] of [
+    ["x", w, Math.min(76, w * 0.14)],
+    ["y", h, 45],
+  ]) {
+    const values = nodes.map((n) => n[k]),
+      min = Math.min(...values),
+      max = Math.max(...values);
+    for (const a of nodes)
+      a[k] = max === min ? size / 2 : pad + ((size - 2 * pad) * (a[k] - min)) / (max - min);
+  }
+  // Resolve any remaining overlaps introduced by fitting a narrow viewport.
+  for (let pass = 0; pass < 40; pass++) {
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      for (const b of nodes.slice(i + 1)) {
+        const dx = b.x - a.x,
+          dy = b.y - a.y,
+          d = Math.hypot(dx, dy) || 1;
+        const f = (Math.max(0, a.r + b.r + 13 - d) / d) * 0.48;
+        a.x -= dx * f;
+        a.y -= dy * f;
+        b.x += dx * f;
+        b.y += dy * f;
+      }
+      a.x = Math.min(w - 25, Math.max(25, a.x));
+      a.y = Math.min(h - 32, Math.max(28, a.y));
+    }
+  }
+}
+function network(host, candidates) {
+  if (!candidates.length) {
+    host.append(
+      empty(
+        "No matching relationships. Try another path or a lower threshold. If the original analysis excluded pairs, rerun with lower CLI thresholds.",
+      ),
+    );
+    return;
+  }
+  const map = new Map(),
+    edges = [];
+  const maxNodes = host.clientWidth < 540 ? 24 : 48;
+  for (const p of candidates) {
+    if (edges.length >= maxNodes * 2) break;
+    if (map.size + Number(!map.has(p.a)) + Number(!map.has(p.b)) > maxNodes) continue;
+    for (const path of [p.a, p.b]) if (!map.has(path)) map.set(path, { ...fileMap.get(path) });
+    edges.push({ a: map.get(p.a), b: map.get(p.b), p });
+  }
+  const nodes = [...map.values()].sort((a, b) => b.commits - a.commits);
+  const plot = el("div", "plot"),
+    tip = el("div", "tooltip"),
+    detail = el("div", "line detail");
+  tip.hidden = true;
+  const graph = svg("svg", {
+    class: "graph",
+    role: "group",
+    "aria-label":
+      "Coupling graph. Select a file with Enter, drag the canvas to pan, or use zoom controls.",
+  });
+  plot.append(graph, tip);
+  const legend = el("div", "legend line");
+  host.append(plot, detail, legend);
+  const w = Math.max(280, graph.clientWidth),
+    h = graph.clientHeight;
+  graph.setAttribute("viewBox", "0 0 " + w + " " + h);
+  for (const a of nodes) a.r = 4 + (w < 540 ? 7 : 10) * Math.sqrt(a.commits / nodes[0].commits);
+  layout(nodes, edges, w, h);
+  const layer = svg("g");
+  graph.append(layer);
+  let selected = null,
+    z = 1,
+    x = 0,
+    y = 0;
+  function transform() {
+    layer.setAttribute("transform", "translate(" + x + " " + y + ") scale(" + z + ")");
+    tip.hidden = true;
+  }
+  function zoom(factor, cx = w / 2, cy = h / 2) {
+    const next = Math.max(0.4, Math.min(6, z * factor));
+    x = cx - ((cx - x) * next) / z;
+    y = cy - ((cy - y) * next) / z;
+    z = next;
+    transform();
+  }
+  function highlight(path) {
+    selected = path;
+    const visible = new Set([path]);
+    for (const e of edges) {
+      const active = path === e.p.a || path === e.p.b;
+      if (active) {
+        visible.add(e.p.a);
+        visible.add(e.p.b);
+      }
+      e.line.setAttribute("opacity", !path ? 0.58 : active ? 1 : 0.1);
+      e.line.setAttribute("stroke", active ? "var(--accent)" : "var(--edge)");
+    }
+    for (const v of nodes) {
+      v.g.setAttribute("opacity", !path || visible.has(v.path) ? 1 : 0.23);
+      v.g.classList.toggle("chosen", path === v.path);
+      v.g.setAttribute("aria-pressed", path === v.path);
+    }
+    detail.replaceChildren();
+    if (path)
+      detail.append(
+        code(path),
+        num(map.get(path).commits) + " commits · " + (visible.size - 1) + " visible neighbors",
+        btn("Explore impact →", () => explore(path), "link push"),
+      );
+  }
+  for (const e of edges) {
+    e.line = svg("line", {
+      x1: e.a.x,
+      y1: e.a.y,
+      x2: e.b.x,
+      y2: e.b.y,
+      "stroke-width": 0.6 + 5 * e.p.jaccard ** 1.5,
+    });
+    const t = svg("title");
+    t.textContent =
+      e.p.a + " ↔ " + e.p.b + " · " + e.p.shared + " commits · Jaccard " + dec(e.p.jaccard);
+    e.line.append(t);
+    layer.append(e.line);
+  }
+  const taken = nodes.map((v) => [v.x - v.r, v.y - v.r, v.x + v.r, v.y + v.r]);
+  taken.push([0, 0, 50, 130]);
+  for (const v of nodes) {
+    const g = svg("g", {
+      transform: "translate(" + v.x + " " + v.y + ")",
+      tabindex: 0,
+      role: "button",
+      class: "node",
+      "aria-label": v.path + ", " + v.commits + " commits",
+    });
+    v.g = g;
+    g.append(
+      svg("circle", { r: v.r, fill: color(v.path), stroke: "var(--surface)", "stroke-width": 2 }),
+    );
+    const name = v.path.split("/").pop();
+    const short = name.length > 19 ? name.slice(0, 16) + "…" : name;
+    const len = short.length * 7.4 + 6;
+    for (const [dx, dy] of [
+      [0, v.r + 11],
+      [0, -v.r - 11],
+      [len / 2 + v.r + 4, 0],
+      [-len / 2 - v.r - 4, 0],
+    ]) {
+      const left = v.x + dx - len / 2,
+        top = v.y + dy - 9,
+        right = left + len,
+        bottom = top + 18;
+      if (
+        left < 3 ||
+        right > w - 3 ||
+        top < 0 ||
+        bottom > h ||
+        taken.some(([l, t, r, b]) => l < right && r > left && t < bottom && b > top)
+      )
+        continue;
+      taken.push([left, top, right, bottom]);
+      const text = svg("text", { x: dx, y: dy + 4, "text-anchor": "middle" });
+      text.textContent = short;
+      g.append(text);
+      break;
+    }
+    function show() {
+      tip.textContent = v.path + " · " + v.commits + " commits · " + num(v.churn) + " lines of churn";
+      tip.hidden = false;
+      tip.style.left = Math.max(6, Math.min(w - tip.offsetWidth - 6, x + v.x * z + 15)) + "px";
+      tip.style.top = Math.max(6, Math.min(h - tip.offsetHeight - 6, y + v.y * z - 44)) + "px";
+    }
+    g.onmouseenter = g.onfocus = show;
+    g.onmouseleave = g.onblur = () => (tip.hidden = true);
+    g.onclick = () => highlight(selected === v.path ? null : v.path);
+    g.onkeydown = (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        g.onclick();
+      }
+    };
+    layer.append(g);
+  }
+  highlight(null);
+  function reset() {
+    x = y = 0;
+    z = 1;
+    transform();
+    highlight(null);
+  }
+  const controls = el("div", "zoom");
+  for (const [symbol, label, fn] of [
+    ["plus", "Zoom in", () => zoom(1.25)],
+    ["minus", "Zoom out", () => zoom(0.8)],
+    ["reset", "Reset view", reset],
+  ]) {
+    const button = btn(icon(symbol), fn, "icon");
+    button.title = label;
+    button.setAttribute("aria-label", label);
+    controls.append(button);
+  }
+  plot.append(controls);
+  graph.onwheel = (e) => {
+    if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault();
+    const rect = graph.getBoundingClientRect();
+    zoom(e.deltaY < 0 ? 1.15 : 1 / 1.15, e.clientX - rect.left, e.clientY - rect.top);
+  };
+  let drag;
+  graph.onpointerdown = (e) => {
+    if (e.target.closest(".node")) return;
+    graph.setPointerCapture(e.pointerId);
+    drag = [e.clientX - x, e.clientY - y];
+  };
+  graph.onpointermove = (e) => {
+    if (drag) {
+      x = e.clientX - drag[0];
+      y = e.clientY - drag[1];
+      transform();
+    }
+  };
+  graph.onlostpointercapture = () => (drag = null);
+  for (const d of [...new Set(nodes.map((v) => directory(v.path)))].sort()) {
+    legend.append(el("span", "line", key(d + "/"), d === "." ? "root" : d));
+  }
+  legend.append(el("span", "push", nodes.length + " files · " + edges.length + " edges"));
+  host.append(
+    el(
+      "p",
+      "hint pad",
+      "Node size shows commits. Thicker links mean higher Jaccard similarity. Drag to pan, Ctrl + scroll to zoom, select a node to inspect.",
+    ),
+  );
+}
+
+const shared = col("shared", "Shared"),
+  jac = col("jaccard", "Jaccard", dec),
+  mult = col("lift", "Lift", lift);
+function coupling() {
+  title(
+    "Change coupling",
+    num(S.eligible) +
+      " eligible commits. Co-change can suggest where to look for related work. It cannot establish a code dependency.",
+  );
+  const search = input("search", "Search file paths");
+  const min = input("range", "Minimum Jaccard", C.min_jaccard);
+  min.min = C.min_jaccard;
+  min.max = 1;
+  min.step = 0.01;
+  min.value = C.min_jaccard;
+  const val = el("b", "", dec(C.min_jaccard));
+  const evidence = input("number", "Minimum shared commits", C.min_shared);
+  evidence.min = C.min_shared;
+  const factor = input("number", "Minimum lift", C.min_lift);
+  factor.min = C.min_lift;
+  factor.step = 0.1;
+  const graph = el("div", "wide"),
+    list = el("div", "block");
+  const controls = el(
+    "div",
+    "toolbar",
+    search,
+    el("label", "", "Jaccard ≥", min, val),
+    el("label", "", "Shared ≥", evidence),
+    el("label", "", "Lift ≥", factor),
+  );
+  view.append(panel(controls, graph), list);
+  function update() {
+    val.textContent = dec(+min.value);
+    const q = search.value.trim();
+    const rows = D.pairs.filter(
+      (p) =>
+        p.jaccard >= +min.value &&
+        p.shared >= +evidence.value &&
+        p.lift >= +factor.value &&
+        (!q || contains(p.a, q) || contains(p.b, q)),
+    );
+    graph.replaceChildren();
+    network(graph, rows);
+    list.replaceChildren(
+      panel(
+        head(
+          "File relationships",
+          "network",
+          hint(num(rows.length) + " pairs · select a path to explore"),
+        ),
+        table(
+          rows,
+          [
+            pathCol("a", "File A"),
+            pathCol("b", "File B"),
+            shared,
+            col("count_a", "A"),
+            col("count_b", "B"),
+            col("support", "Support", pct),
+            col("ab", "A → B", pct),
+            col("ba", "B → A", pct),
+            jac,
+            mult,
+          ],
+          "jaccard",
+        ),
+      ),
+    );
+  }
+  for (const field of [evidence, factor]) {
+    field.onchange = () => {
+      if (!field.value || +field.value < +field.min) field.value = field.min;
+      update();
+    };
+  }
+  controls.oninput = update;
+  update();
+}
+function hotspots() {
+  title(
+    "Activity hotspots",
+    "The score combines " +
+      pct(C.frequency_weight) +
+      " frequency rank and " +
+      pct(1 - C.frequency_weight) +
+      " churn rank. Active files are candidates for review. Activity alone says nothing about code quality.",
+  );
+  const peak = D.files.reduce((v, f) => Math.max(v, f.churn), 1);
+  view.append(
+    panel(
+      head("Files by activity", "flame", hint("Select a path to explore impact")),
+      table(
+        D.files,
+        [
+          pathCol(),
+          col("score", "Score", (n) => el("span", "", track(n / 100), n.toFixed(1))),
+          col("commits", "Commits"),
+          col("churn", "Churn", (n) => el("span", "", track(n / peak, "blue"), num(n))),
+          col("added", "Added"),
+          col("deleted", "Deleted"),
+          col("contributors", "Authors"),
+          col("months", "Months"),
+          col("dominant", "Top share", pct),
+          col("hhi", "HHI", dec),
+          col("first", "First", String),
+          col("last", "Latest", String),
+          col("frequency_rank", "Frequency rank", pct),
+          col("churn_rank", "Churn rank", pct),
+          col("binary", "Binary touches"),
+        ],
+        "score",
+        ["path"],
+      ),
+    ),
+  );
+}
+function impact() {
+  title(
+    "Impact explorer",
+    "Choose a file to see how often other paths changed alongside it. Confidence is measured from the selected file to its neighbor.",
+  );
+  const search = input("search", "Search all files");
+  const pick = select("Selected file", []);
+  const body = el("div");
+  function show() {
+    body.replaceChildren();
+    if (!pick.value) {
+      body.append(empty("No files match your search."));
+      return;
+    }
+    seed = pick.value;
+    const rows = D.pairs
+      .filter((p) => p.a === seed || p.b === seed)
+      .map((p) => ({ ...p, path: p.a === seed ? p.b : p.a, confidence: p.a === seed ? p.ab : p.ba }));
+    rows.sort((a, b) => b.shared - a.shared || orderText(a.path, b.path));
+    body.append(
+      el(
+        "div",
+        "detail line",
+        code(seed),
+        num(fileMap.get(seed).eligible) + " eligible commits · " + rows.length + " related files",
+      ),
+    );
+    if (rows.length)
+      body.append(
+        table(
+          rows,
+          [
+            pathCol("path", "Related file"),
+            col("confidence", "Confidence", (n) => el("span", "", track(n), pct(n))),
+            shared,
+            mult,
+            jac,
+          ],
+          "confidence",
+        ),
+      );
+    else
+      body.append(
+        empty("Insufficient evidence. No relationship passes all three thresholds for this file."),
+      );
+  }
+  function choices() {
+    pick.replaceChildren();
+    for (const f of D.files)
+      if (contains(f.path, search.value)) pick.add(new Option(f.path, f.path, false, f.path === seed));
+    show();
+  }
+  pick.onchange = show;
+  search.oninput = choices;
+  view.append(
+    panel(el("div", "toolbar", search, pick), body),
+    el(
+      "p",
+      "pad",
+      "Evidence required: " +
+        C.min_shared +
+        " shared commits, Jaccard ≥ " +
+        C.min_jaccard +
+        " and lift ≥ " +
+        C.min_lift +
+        ".",
+    ),
+  );
+  choices();
+  const ev = D.evaluation;
+  if (ev) {
+    view.append(
+      panel(
+        head("Chronological evaluation", "chart", hint(ev.seeds + " seed cases")),
+        table(
+          [
+            { model: "Historical coupling", ...ev.coupling },
+            { model: "Popularity", ...ev.popular },
+          ],
+          [
+            col("model", "Model", String, true),
+            col("precision", "Precision@5", pct),
+            col("recall", "Recall@5", pct),
+          ],
+          "precision",
+        ),
+        el(
+          "p",
+          "pad",
+          "Trained on the first " +
+            ev.train +
+            " eligible commits. Evaluated on multi-file changes in the final " +
+            ev.test +
+            " commits, including previously unseen files. Missing predictions count as misses.",
+        ),
+      ),
+    );
+  } else if (C.evaluate)
+    view.append(empty("Too little chronological evidence to evaluate recommendations."));
+}
+function contributors() {
+  title(
+    "Contributors",
+    num(S.single) +
+      " of " +
+      num(S.files) +
+      " paths have a single observed contributor. Commit counts describe recorded activity. They cannot measure productivity or capture all knowledge.",
+  );
+  view.append(
+    panel(
+      head("Contribution distribution", "users"),
+      table(
+        D.people,
+        [
+          col("name", "Name", String, true),
+          col("commits", "Commits"),
+          col("share", "Commit share", pct),
+          col("months", "Active months"),
+          col("touches", "File touches"),
+          col("touch_share", "Touch share", pct),
+        ],
+        "name",
+        ["name"],
+        "Find contributor",
+      ),
+    ),
+  );
+  const dirs = panel(
+    head(
+      "Directory concentration",
+      "file",
+      hint("HHI closer to 1 indicates more concentrated activity"),
+    ),
+    table(
+      D.directories,
+      [
+        col("path", "Directory", code, true),
+        col("commits", "Commits", (n) => el("span", "", track(n / D.directories[0].commits), num(n))),
+        col("contributors", "Contributors"),
+        col("dominant", "Top share", pct),
+        col("hhi", "HHI", dec),
+      ],
+      "commits",
+      ["path"],
+      "Find directory",
+    ),
+  );
+  dirs.classList.add("block");
+  view.append(dirs);
+}
+
+function chart(items, field, label, format) {
+  const area = el("div", "chart"),
+    ticks = el("div", "ticks");
+  const peak = items.reduce((a, b) => Math.max(a, b[field]), 1);
+  const caption = el("p", "hint", label + " · Select a bar for details");
+  for (const item of items) {
+    const text = item.month + " · " + num(item[field]) + " " + label.toLowerCase();
+    const update = () => (caption.textContent = text);
+    const b = btn(el("span", "", num(item[field])), update, "column");
+    b.style.height = (item[field] / peak) * 86 + "%";
+    b.style.backgroundColor = field === "deleted" ? "var(--warn)" : "var(--accent)";
+    b.title = text;
+    b.setAttribute("aria-label", text);
+    b.onfocus = b.onmouseenter = update;
+    area.append(b);
+    ticks.append(el("span", "", format(item.month)));
+  }
+  return el("div", "pad", caption, el("div", "scroll", el("div", "chartbox", area, ticks)));
+}
+function evolution() {
+  title(
+    "Evolution",
+    "UTC commit dates. Blank dates outside the observed interval are unknown. Within the interval, zero means no retained activity. Boundary months can be partial.",
+  );
+  const byDay = new Map(D.daily.map((d) => [d.day, d]));
+  const year = select(
+    "Calendar year",
+    [...new Set(months.map((m) => m.month.slice(0, 4)))].reverse().map((y) => [y, y]),
+  );
+  const calendar = el("div", "calendar"),
+    caption = el("p", "hint");
+  const scroller = el("div", "scroll", calendar);
+  function draw() {
+    calendar.replaceChildren();
+    caption.textContent = "Darker squares indicate more commits. Select a day to inspect activity.";
+    const d = new Date(year.value + "-01-01T00:00:00Z");
+    const pad = (d.getUTCDay() + 6) % 7;
+    const axis = el("div", "axis");
+    const labels = el(
+      "div",
+      "weekdays",
+      ...["Mon", "", "Wed", "", "Fri", "", "Sun"].map((t) => el("span", "", t)),
+    );
+    scroller.replaceChildren(el("div", "calbox", axis, labels, calendar));
+    let idx = pad;
+    for (let i = 0; i < pad; i++) calendar.append(el("span"));
+    const peak = D.daily.reduce((a, b) => Math.max(a, b.commits), 1);
+    while (String(d.getUTCFullYear()) === year.value) {
+      if (d.getUTCDate() === 1) {
+        const label = el("span", "", d.toLocaleDateString("en-GB", { month: "short", timeZone: "UTC" }));
+        label.style.left = Math.floor(idx / 7) * 17 + "px";
+        axis.append(label);
+      }
+      idx++;
+      const iso = d.toISOString().slice(0, 10),
+        info = byDay.get(iso);
+      if (iso < S.first || iso > S.last) calendar.append(el("span"));
+      else {
+        const text =
+          dayLabel(iso) +
+          " · " +
+          (info
+            ? info.commits +
+              " commits · +" +
+              info.added +
+              " / −" +
+              info.deleted +
+              " lines · " +
+              info.authors.length +
+              " contributors"
+            : "0 commits");
+        const show = () => (caption.textContent = text);
+        const b = btn("", show, "day");
+        b.title = text;
+        b.setAttribute("aria-label", text);
+        b.onfocus = b.onmouseenter = show;
+        if (info)
+          b.style.backgroundColor =
+            "color-mix(in srgb,var(--accent) " + (25 + (75 * info.commits) / peak) + "%, var(--faint))";
+        calendar.append(b);
+      }
+      d.setUTCDate(d.getUTCDate() + 1);
+    }
+    scroller.scrollLeft = 0;
+  }
+  year.onchange = draw;
+  draw();
+  const options = [
+    ["commits", "Commits"],
+    ["added", "Lines added"],
+    ["deleted", "Lines removed"],
+    ["churn", "Code churn"],
+    ["contributors", "Active contributors"],
+  ];
+  const metric = select("Monthly metric", options);
+  const bars = el("div");
+  function plot() {
+    bars.replaceChildren(
+      chart(
+        months,
+        metric.value,
+        metric.selectedOptions[0].text,
+        (m) => m.slice(5) + "/" + m.slice(2, 4),
+      ),
+    );
+  }
+  metric.onchange = plot;
+  plot();
+  const weekly = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((month) => ({
+    month,
+    commits: 0,
+  }));
+  for (const d of D.daily) weekly[(new Date(d.day).getUTCDay() + 6) % 7].commits += d.commits;
+  view.append(panel(head("Activity calendar", "calendar", year), el("div", "pad", scroller, caption)));
+  for (const n of [
+    panel(head("Monthly trends", "chart", metric), bars),
+    panel(head("Commits by weekday", "chart"), chart(weekly, "commits", "Commits", String)),
+    panel(
+      head("Monthly detail", "grid"),
+      table(
+        months,
+        [col("month", "Month", String, true), ...options.map(([k, v]) => col(k, v))],
+        "month",
+      ),
+    ),
+  ]) {
+    n.classList.add("block");
+    view.append(n);
+  }
+}
+function method() {
+  title(
+    "Methodology",
+    "All metrics use committed history reachable from the selected HEAD. Local edits and untracked files are outside this report.",
+  );
+  const box = el("div", "reading");
+  function section(name, ...lines) {
+    box.append(el("section", "", el("h2", "", name), ...lines.map((t) => el("p", "", t))));
+  }
+  section(
+    "History & scope",
+    D.repository +
+      " · " +
+      D.branch +
+      " · " +
+      (C.since || "earliest available") +
+      " through " +
+      (C.until || "latest available") +
+      " UTC · " +
+      (C.max_commits ? C.max_commits + " log entries maximum" : "no commit cap") +
+      ".",
+    S.read +
+      " entries read. Skipped " +
+      E.merges +
+      " merges to avoid duplicate changes, " +
+      E.empty +
+      " empty commits and " +
+      E.filtered +
+      " commits with only excluded files. " +
+      S.commits +
+      " commits remain. Excluded " +
+      E.changes +
+      " changes across " +
+      E.paths +
+      " unique paths.",
+    "Git classifies " +
+      (S.statuses.A || 0) +
+      " additions, " +
+      (S.statuses.D || 0) +
+      " deletions and " +
+      (S.statuses.R || 0) +
+      " renames. Renames count at the destination. Earlier names remain separate. Binary touches (" +
+      S.binary +
+      ") count toward activity without textual churn.",
+  );
+  section(
+    "Filters",
+    "Directory names: " + C.directories.join(", ") + ".",
+    "File patterns: " + C.filenames.join(", ") + ".",
+    "Additional case-sensitive path globs: " + (C.exclude.join(", ") || "none") + ".",
+  );
+  section(
+    "Activity hotspots",
+    "Churn = added lines + deleted lines. It measures editing volume, never current size. Score = 100 × (" +
+      C.frequency_weight +
+      " × commit rank + " +
+      Number((1 - C.frequency_weight).toFixed(6)) +
+      " × churn rank).",
+    "Ranks run from 0 to 1 with averaged positions for ties and 0.5 for a single file. High activity can be routine.",
+  );
+  section(
+    "Change coupling",
+    E.large +
+      " commits exceeded " +
+      C.max_files +
+      " retained files. After removing these, N = " +
+      S.eligible +
+      " eligible commits including single-file changes. " +
+      num(S.observed_pairs) +
+      " observed pairs, " +
+      num(S.pairs) +
+      " retained.",
+    "For file counts A and B and shared count K: support = K/N, confidence A → B = K/A, reverse = K/B, Jaccard = K/(A+B−K), lift = KN/(AB). Lift compares observed overlap with independent change.",
+    "Minimums: " +
+      C.min_shared +
+      " shared commits, " +
+      C.min_jaccard +
+      " Jaccard, " +
+      C.min_lift +
+      " lift. Graphs show up to 48 files and 96 edges by Jaccard, halved on narrow screens. Tables include every passing pair. Association cannot prove a dependency.",
+    "Impact suggestions use directional confidence, breaking ties by shared commits then path. Optional evaluation splits eligible commits at 80% in time order, moving equal timestamps together. Precision = hits / 5, recall = hits / other files. Both average all seed cases in multi-file test commits. Popularity uses training frequency.",
+  );
+  section(
+    "Contributions",
+    "Each author receives one count per commit in each exact parent directory or path touched. A file touch is one distinct path in one commit. HHI = sum of squared author shares. One author gives 1. Two equal shares give 0.5.",
+    "Mailmap-normalized authors · " +
+      (C.anonymize ? "anonymized" : "names shown") +
+      ". Squashes, shared identities, pair programming and missing history limit interpretation. These measures cannot quantify individual quality or team knowledge.",
+  );
+  view.append(box);
+}
+const pages = { overview, hotspots, coupling, impact, contributors, evolution, method };
+function render() {
+  const requested = location.hash.slice(1);
+  const page = Object.hasOwn(pages, requested) ? requested : "overview";
+  for (const a of document.querySelectorAll("nav a")) {
+    if (a.hash === "#" + page) {
+      a.setAttribute("aria-current", "page");
+      a.scrollIntoView({ block: "nearest", inline: "nearest" });
+    } else a.removeAttribute("aria-current");
+  }
+  view.replaceChildren();
+  pages[page]();
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll("[data-icon]").forEach((n) => n.append(icon(n.dataset.icon)));
+document.getElementById("dates").textContent = dayLabel(S.first) + " – " + dayLabel(S.last);
+const theme = document.getElementById("theme");
+function mode(dark) {
+  document.documentElement.classList.toggle("dark", dark);
+  theme.replaceChildren(icon(dark ? "sun" : "moon"));
+}
+mode(matchMedia("(prefers-color-scheme: dark)").matches);
+theme.onclick = () => mode(!document.documentElement.classList.contains("dark"));
+window.addEventListener("hashchange", render);
+render();
+</script>
+</body>
+</html>

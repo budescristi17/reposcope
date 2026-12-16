@@ -1,0 +1,2 @@
+include scripts/*.py
+include examples/demo.html examples/demo.json examples/overview.png

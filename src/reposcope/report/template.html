@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>{{ data.repository }} · RepoScope</title>
+<style>{{ css | safe }}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap line top">
+    <a class="brand line" href="#overview">
+      <svg width="30" height="32" viewBox="0 0 32 34" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+        <path d="M7 8v17M7 20C7 13 24 20 24 9"/>
+        <g fill="var(--surface)"><circle cx="7" cy="6" r="4"/><circle cx="7" cy="27" r="4"/><circle cx="24" cy="6" r="4"/></g>
+      </svg>RepoScope
+    </a>
+    <strong class="repo">{{ data.repository }}</strong>
+    <span class="branch line"><span data-icon="branch"></span>{{ data.branch }}</span>
+    <div class="dates line push"><span data-icon="calendar"></span><span id="dates"></span></div>
+    <button id="theme" class="icon" aria-label="Toggle dark mode" title="Toggle dark mode"></button>
+  </div>
+  <nav class="wrap line" aria-label="Report sections">
+    {% for link,label,icon in [('overview','Overview','grid'),('hotspots','Hotspots','flame'),('coupling','Change coupling','network'),('impact','Impact explorer','target'),('contributors','Contributors','users'),('evolution','Evolution','chart'),('method','Methodology','book')] %}
+    <a class="line" href="#{{link}}"><span data-icon="{{icon}}"></span>{{label}}</a>
+    {% endfor %}
+  </nav>
+</header>
+<main id="main" class="wrap" tabindex="-1">
+  <noscript>Enable JavaScript to inspect the embedded report.</noscript>
+  {% if data.shallow %}<p class="notice">Shallow clone. Earlier history is missing and boundary commits can inflate additions.</p>{% endif %}
+  <div id="view"></div>
+</main>
+<footer class="wrap line"><span>RepoScope · Offline Git analysis</span><a href="#method" class="push">Analysis settings &amp; limitations</a></footer>
+<script id="data" type="application/json">{{ data | tojson }}</script>
+<script>{{ js | safe }}</script>
+</body>
+</html>
